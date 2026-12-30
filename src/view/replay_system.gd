@@ -8,7 +8,7 @@ var recording := false
 var replay_buffer: Array[ReplayFrame] = []
 var max_buffer_size := 600  # 10 seconds at 60fps
 var replay_mode := false
-var replay_index := 0
+var replay_pos := 0.0  # float accumulator, in frames at 60fps
 var replay_speed := 1.0
 
 signal replay_triggered(type: String)
@@ -64,7 +64,7 @@ func trigger_replay(type: String) -> void:
 		return
 	
 	replay_mode = true
-	replay_index = 0
+	replay_pos = 0.0
 	replay_speed = 0.5  # Slow motion for replays
 	replay_triggered.emit(type)
 	print("Replay triggered: ", type, " frames: ", replay_buffer.size())
@@ -74,17 +74,18 @@ func update_replay(delta: float) -> void:
 	if not replay_mode:
 		return
 	
-	replay_index += int(replay_speed)
+	# Advance at replay_speed * 60 frames per second (frames recorded at 60fps)
+	replay_pos += replay_speed * delta * 60.0
 	
-	if replay_index >= replay_buffer.size():
+	if replay_pos >= float(replay_buffer.size() - 1):
 		replay_mode = false
 		replay_finished.emit()
 
 
 func get_current_frame() -> ReplayFrame:
-	if not replay_mode or replay_index >= replay_buffer.size():
+	if not replay_mode or replay_buffer.is_empty():
 		return null
-	return replay_buffer[replay_index]
+	return replay_buffer[clampi(int(replay_pos), 0, replay_buffer.size() - 1)]
 
 
 func get_replay_frames() -> Array[ReplayFrame]:

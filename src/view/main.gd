@@ -20,10 +20,6 @@ func _ready() -> void:
 	menu.start_game.connect(_on_start_game)
 	menu.quit_game.connect(_on_quit_game)
 	
-	# Start recording replay
-	if replay_system:
-		replay_system.start_recording()
-	
 	# Create game world (hidden until start)
 	sim = MatchSim.new(seed_value)
 	world_view = load("res://src/view/world_view.gd").new()
@@ -67,6 +63,8 @@ func _on_start_game() -> void:
 	game_started = true
 	world_view.visible = true
 	hud.visible = true
+	if replay_system:
+		replay_system.start_recording()
 
 
 func _on_quit_game() -> void:
@@ -84,14 +82,18 @@ func _physics_process(delta: float) -> void:
 		replay_system.trigger_replay("goal")
 	
 	if not paused:
-		_update_human_id()
-		sim.step({human_id: PlayerInput.build_command()})
+		if replay_system and replay_system.replay_mode:
+			# Playback: advance replay, skip live sim
+			replay_system.update_replay(delta)
+		else:
+			_update_human_id()
+			sim.step({human_id: PlayerInput.build_command()})
+			_auto_replay_triggers()
+			# Record replay frames
+			if replay_system and replay_system.recording:
+				replay_system.record_frame(sim, delta)
 	
-	# Record replay frames
-	if replay_system and replay_system.recording:
-		replay_system.record_frame(sim, delta)
-	
-	world_view.update(sim, human_id, delta)
+	_render_world(delta)
 	hud.update(sim, human_id, paused)
 	var effects := get_node_or_null("Effects")
 	if effects:
@@ -123,6 +125,27 @@ func _update_human_id() -> void:
 				best = s.id
 		if best != -1:
 			human_id = best
+
+
+func _auto_replay_triggers() -> void:
+	if not replay_system:
+		return
+	for ev in sim.events:
+		if ev.type == "goal":
+			replay_system.trigger_replay("goal")
+			return
+		elif ev.type == "finished":
+			replay_system.trigger_replay("win")
+			return
+
+
+func _render_world(delta: float) -> void:
+	if replay_system and replay_system.replay_mode:
+		var frame: ReplaySystem.ReplayFrame = replay_system.get_current_frame()
+		if frame:
+			world_view.update_replay(frame)
+			return
+	world_view.update(sim, human_id, delta)
 
 
 func new_match() -> void:

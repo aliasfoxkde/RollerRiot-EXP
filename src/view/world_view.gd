@@ -70,6 +70,7 @@ func _ready() -> void:
 
 
 func update(sim: MatchSim, human: int, delta: float = 0.0) -> void:
+	ring.visible = true
 	for i in 10:
 		var s: SkaterState = sim.skaters[i]
 		var node: Node3D = skater_nodes[i]
@@ -80,3 +81,24 @@ func update(sim: MatchSim, human: int, delta: float = 0.0) -> void:
 	ring.position = Vector3(sim.skaters[human].pos.x, 0.05, sim.skaters[human].pos.y)
 	ball_node.position = Vector3(sim.ball.pos.x, 0, sim.ball.pos.y)
 	arena_view.update_hold(sim.state.hold, sim.state.hold_id if sim.state.hold_id >= 0 else 0)
+
+
+func update_replay(frame: ReplaySystem.ReplayFrame) -> void:
+	ring.visible = false
+	for i in 10:
+		var node: Node3D = skater_nodes[i]
+		if i >= frame.skaters.size():
+			continue
+		var d: Dictionary = frame.skaters[i]
+		var s := SkaterState.new(d.id)
+		s.pos = d.pos
+		s.vel = d.vel
+		s.stun_time = 0.1 if d.stunned else 0.0
+		s.boosting = d.boosting
+		if s.vel.length_squared() > 0.01:
+			s.facing = s.vel.normalized()
+		node.position = Vector3(s.pos.x, 0, s.pos.y)
+		node.rotation = Vector3(0, -atan2(s.facing.x, s.facing.y), 0)
+		var figure: Node3D = node.get_node("Figure")
+		figure.update(s, 1.0 / 60.0)
+	ball_node.position = Vector3(frame.ball_pos.x, 0, frame.ball_pos.y)
