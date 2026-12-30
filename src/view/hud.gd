@@ -115,6 +115,15 @@ func update(sim: MatchSim, human_id: int, paused: bool) -> void:
 	pause_menu.visible = paused
 	boost_bar.value = sim.skaters[human_id].boost
 	role_label.text = SimConfig.ROLE_NAMES[sim.skaters[human_id].role]
+	
+	# Show replay indicator
+	var main := get_parent()
+	var replay_system: Node = main.get_node_or_null("ReplaySystem")
+	if replay_system and replay_system.replay_mode:
+		banner.text = "REPLAY"
+		banner.visible = true
+		return
+	
 	match sim.state.phase:
 		MatchState.Phase.KICKOFF:
 			banner.text = "KICKOFF %d" % int(ceil(sim.state.phase_time))
