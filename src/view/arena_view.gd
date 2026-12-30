@@ -27,6 +27,7 @@ func _build_floor() -> void:
 	fm.albedo_color = Color("#1A1A24")
 	fm.metallic = 0.3
 	fm.roughness = 0.7
+	fm.albedo_texture = _create_track_texture()
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
 
