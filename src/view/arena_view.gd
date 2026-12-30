@@ -225,7 +225,10 @@ func _build_markings() -> void:
 		var dm := StandardMaterial3D.new()
 		dm.albedo_color = zone_col
 		dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		dm.albedo_color.a = 0.35
+		dm.albedo_color.a = 0.4
+		dm.emission_enabled = true
+		dm.emission = zone_col
+		dm.emission_energy_multiplier = 1.5
 		dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		disc.material_override = dm
 		disc.position = Vector3(0, 0.01, centre.y)
