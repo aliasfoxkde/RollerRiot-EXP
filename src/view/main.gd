@@ -50,6 +50,9 @@ func _ready() -> void:
 	var debug_overlay: CanvasLayer = load("res://src/view/debug_overlay.gd").new()
 	debug_overlay.name = "DebugOverlay"
 	add_child(debug_overlay)
+	var powerup_system: Node = load("res://src/view/powerup_system.gd").new()
+	powerup_system.name = "PowerUpSystem"
+	add_child(powerup_system)
 
 
 func _on_start_game() -> void:
@@ -82,6 +85,9 @@ func _physics_process(delta: float) -> void:
 	if minimap:
 		minimap.sim = sim
 		minimap.human_id = human_id
+	var powerup_system: Node = get_node_or_null("PowerUpSystem")
+	if powerup_system:
+		powerup_system.update(sim, delta)
 
 
 func _update_human_id() -> void:
