@@ -144,26 +144,26 @@ func _build_walls() -> void:
 		# Corner posts instead of solid cylinders (solid cylinders block the view)
 		var post := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.35
-		cyl.bottom_radius = 0.45
-		cyl.height = wall_h * 1.8
+		cyl.top_radius = 0.4
+		cyl.bottom_radius = 0.5
+		cyl.height = wall_h * 2.0
 		post.mesh = cyl
-		post.position = Vector3(cx, wall_h * 0.9, cz)
+		post.position = Vector3(cx, wall_h * 1.0, cz)
 		post.material_override = wall_mat
 		add_child(post)
 		
 		# Add neon ring around post
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
-		torus.inner_radius = 0.35
-		torus.outer_radius = 0.5
+		torus.inner_radius = 0.4
+		torus.outer_radius = 0.6
 		ring.mesh = torus
-		ring.position = Vector3(cx, wall_h * 1.5, cz)
+		ring.position = Vector3(cx, wall_h * 1.7, cz)
 		var ring_mat := StandardMaterial3D.new()
 		ring_mat.albedo_color = Color("#B7F52B")
 		ring_mat.emission_enabled = true
 		ring_mat.emission = Color("#B7F52B")
-		ring_mat.emission_energy_multiplier = 4.0
+		ring_mat.emission_energy_multiplier = 5.0
 		ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ring.material_override = ring_mat
 		add_child(ring)
