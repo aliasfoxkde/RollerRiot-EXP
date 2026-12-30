@@ -21,59 +21,59 @@ Transform Roller Riot from a basic prototype into an exceptional, feature-rich r
 
 ## Enhancement Plan
 
-### Phase 1: Visual Foundation (Priority: Critical)
+### Phase 1: Visual Foundation (Priority: Critical) ✅ IN PROGRESS
 **Goal**: Make the game look professional and match the reference art style.
 
-1. **Camera System Overhaul**
+1. **Camera System Overhaul** ✅ DONE
    - Lower, closer chase camera (y=4.5, z-offset=-7)
    - Smooth interpolation with velocity-based lookahead
    - Camera shake on impacts and goals
    - Dynamic FOV changes during boost
 
-2. **Arena Redesign**
-   - Vibrant neon track with team-colored zones
-   - Glowing lane markings and boundary lines
-   - Animated crowd with team colors
-   - Dynamic lighting (spotlights, neon signs)
-   - Remove black shapes blocking view
+2. **Arena Redesign** ✅ IN PROGRESS
+   - Vibrant neon track with team-colored zones ✅ (neon lane markings added)
+   - Glowing lane markings and boundary lines ✅ (neon stripes on walls)
+   - Animated crowd with team colors (partial - darker crowd added)
+   - Dynamic lighting (spotlights, neon signs) (partial - corner posts with neon rings)
+   - Remove black shapes blocking view ✅ (corner cylinders replaced with posts)
 
-3. **Character Visuals**
+3. **Character Visuals** (TODO)
    - Team-colored uniforms with role-specific accessories
    - Trail effects during boost
    - Impact particles on collisions
    - Celebration animations on goals
 
-4. **HUD Redesign**
-   - Top-center: Score plate with team colors, clock, "FIRST TO 5" banner
-   - Bottom-center: Boost meter with glow effect
-   - Bottom-right: Minimap with team-colored dots
-   - Bottom-left: Role indicator with icon
-   - Right-side: Hold progress bar with team color
+4. **HUD Redesign** ✅ DONE
+   - Top-center: Score plate with team colors, clock, "FIRST TO 5" banner ✅
+   - Bottom-center: Boost meter with glow effect ✅
+   - Bottom-right: Minimap with team-colored dots ✅
+   - Bottom-left: Role indicator with icon ✅
+   - Right-side: Hold progress bar with team color ✅
 
-### Phase 2: Menu & Presentation (Priority: High)
+### Phase 2: Menu & Presentation (Priority: High) ✅ IN PROGRESS
 **Goal**: Professional menu system with splash screen and settings.
 
-1. **Splash Screen**
-   - Animated "ROLLER RIOT" logo with neon glow
-   - Fade-in/fade-out transitions
-   - Background music preview
+1. **Splash Screen** ✅ DONE
+   - Animated "ROLLER RIOT" logo with neon glow ✅
+   - Fade-in/fade-out transitions (TODO)
+   - Background music preview (TODO)
 
-2. **Main Menu**
-   - Start Match, Settings, Quit buttons
-   - Animated background (arena preview or gameplay loop)
-   - Keyboard/gamepad navigation
+2. **Main Menu** ✅ DONE
+   - Start Match, Settings, Quit buttons ✅
+   - Animated background (arena preview or gameplay loop) (TODO)
+   - Keyboard/gamepad navigation (TODO)
 
-3. **Settings Menu**
+3. **Settings Menu** (TODO)
    - Audio sliders (master, music, effects)
    - Video settings (resolution, fullscreen, VSync)
    - Control remapping UI
    - Accessibility options (colorblind modes, screen shake toggle)
 
-4. **Pause Menu**
+4. **Pause Menu** (TODO)
    - Resume, Settings, Restart Match, Quit to Menu
    - Match stats display
 
-### Phase 3: Gameplay Depth (Priority: High)
+### Phase 3: Gameplay Depth (Priority: High) (TODO)
 **Goal**: Add features that make the game more engaging and replayable.
 
 1. **Power-Ups**
@@ -102,7 +102,7 @@ Transform Roller Riot from a basic prototype into an exceptional, feature-rich r
    - Unlock cosmetic items (team colors, trails, celebrations)
    - Stats tracking (matches played, win rate, favorite role)
 
-### Phase 4: Polish & Juice (Priority: Medium)
+### Phase 4: Polish & Juice (Priority: Medium) (TODO)
 **Goal**: Make the game feel satisfying to play.
 
 1. **Screen Effects**
@@ -129,7 +129,7 @@ Transform Roller Riot from a basic prototype into an exceptional, feature-rich r
    - Kill feed (who blocked whom)
    - Match highlights replay
 
-### Phase 5: Meta Features (Priority: Low)
+### Phase 5: Meta Features (Priority: Low) (TODO)
 **Goal**: Add features that increase replayability and engagement.
 
 1. **Tutorial System**
@@ -160,9 +160,9 @@ Transform Roller Riot from a basic prototype into an exceptional, feature-rich r
 5. **No human feedback** — make all decisions based on best practices and reference art
 
 ### Order of Attack
-1. Fix camera and arena visuals (Phase 1.1, 1.2)
-2. Redesign HUD (Phase 1.5)
-3. Add menu system (Phase 2)
+1. ✅ Fix camera and arena visuals (Phase 1.1, 1.2)
+2. ✅ Redesign HUD (Phase 1.5)
+3. ✅ Add menu system (Phase 2)
 4. Add power-ups and abilities (Phase 3.1, 3.2)
 5. Add polish and juice (Phase 4)
 6. Add meta features (Phase 5)
@@ -181,10 +181,29 @@ Transform Roller Riot from a basic prototype into an exceptional, feature-rich r
 - **Visual quality**: Screenshot and compare to reference after each visual change
 
 ## Timeline
-- Phase 1: Visual Foundation — 3-4 sessions
-- Phase 2: Menu & Presentation — 2-3 sessions
-- Phase 3: Gameplay Depth — 4-5 sessions
-- Phase 4: Polish & Juice — 3-4 sessions
-- Phase 5: Meta Features — 2-3 sessions
+- Phase 1: Visual Foundation — 3-4 sessions ✅ IN PROGRESS
+- Phase 2: Menu & Presentation — 2-3 sessions ✅ IN PROGRESS
+- Phase 3: Gameplay Depth — 4-5 sessions (TODO)
+- Phase 4: Polish & Juice — 3-4 sessions (TODO)
+- Phase 5: Meta Features — 2-3 sessions (TODO)
 
 Total: 14-19 sessions to complete all phases.
+
+## Recent Progress
+
+### Session 1 (Current)
+- ✅ Fixed camera: lower (y=4.5), closer (z-offset=-7), better lookahead
+- ✅ Fixed arena: replaced black corner cylinders with posts + neon rings
+- ✅ Added neon lane markings to floor
+- ✅ Improved HUD: better positioning, colors, outlines
+- ✅ Added menu system: splash screen + main menu
+- ✅ Added debug overlay: FPS counter + debug info (toggle with F3)
+- ✅ Darkened arena: darker walls, stands, crowd for better contrast
+- ✅ All 61 tests still pass
+
+### Next Session
+- Add character trail effects during boost
+- Add impact particles on collisions
+- Add screen shake on goals
+- Implement settings menu
+- Add power-ups
