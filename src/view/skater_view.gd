@@ -241,6 +241,13 @@ func update(state: SkaterState, delta: float) -> void:
 
 	if state.stun_time > 0:
 		pelvis.rotation_degrees = Vector3(90, 0, 0)
+		left_arm.rotation_degrees = Vector3(45, 0, 45)
+		right_arm.rotation_degrees = Vector3(45, 0, -45)
+		return
+	elif state.evade_time > 0:
+		pelvis.rotation_degrees = Vector3(0, phase * 720.0, 0)
+		left_arm.rotation_degrees = Vector3(-90, 0, 0)
+		right_arm.rotation_degrees = Vector3(-90, 0, 0)
 		return
 	else:
 		pelvis.rotation_degrees = Vector3.ZERO
@@ -259,6 +266,10 @@ func update(state: SkaterState, delta: float) -> void:
 	left_lower_leg.rotation_degrees = Vector3(maxf(0, -leg_swing) * 0.5, 0, 0)
 	right_lower_leg.rotation_degrees = Vector3(maxf(0, leg_swing) * 0.5, 0, 0)
 
-	var arm_swing := sin(phase + PI) * 20.0
-	left_arm.rotation_degrees = Vector3(arm_swing, 0, 0)
-	right_arm.rotation_degrees = Vector3(-arm_swing, 0, 0)
+	if state.push_cd > 0.3:
+		left_arm.rotation_degrees = Vector3(-90, 0, 0)
+		right_arm.rotation_degrees = Vector3(-90, 0, 0)
+	else:
+		var arm_swing := sin(phase + PI) * 20.0
+		left_arm.rotation_degrees = Vector3(arm_swing, 0, 0)
+		right_arm.rotation_degrees = Vector3(-arm_swing, 0, 0)
