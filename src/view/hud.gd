@@ -1,7 +1,9 @@
 extends CanvasLayer
 
+var score_plate: Panel
 var score_label: Label
 var clock_label: Label
+var target_label: Label
 var hold_bar: ProgressBar
 var pause_menu: Panel
 var banner: Label
@@ -10,6 +12,11 @@ var role_label: Label
 
 
 func _ready() -> void:
+	# Top-center score plate with team colors
+	score_plate = Panel.new()
+	score_plate.name = "ScorePlate"
+	add_child(score_plate)
+
 	score_label = Label.new()
 	score_label.name = "ScoreLabel"
 	score_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -21,6 +28,13 @@ func _ready() -> void:
 	clock_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	clock_label.add_theme_font_size_override("font_size", 28)
 	add_child(clock_label)
+
+	target_label = Label.new()
+	target_label.name = "TargetLabel"
+	target_label.text = "FIRST TO %d" % SimConfig.TARGET_SCORE
+	target_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	target_label.add_theme_font_size_override("font_size", 16)
+	add_child(target_label)
 
 	hold_bar = ProgressBar.new()
 	hold_bar.name = "HoldBar"
@@ -57,50 +71,65 @@ func _ready() -> void:
 	role_label.add_theme_font_size_override("font_size", 24)
 	add_child(role_label)
 
-	score_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	clock_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	hold_bar.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	pause_menu.set_anchors_preset(Control.PRESET_FULL_RECT)
-	banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	boost_bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	role_label.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-
 
 func _layout() -> void:
-	# Top-center score plate with background
-	score_label.position = Vector2(570, 15)
-	score_label.size = Vector2(300, 60)
+	var vp := get_viewport().get_visible_rect().size
+	var cx := vp.x * 0.5
+	
+	# Top-center score plate: [pink score] [clock] [lime score]
+	var plate_w := 360.0
+	var plate_h := 70.0
+	score_plate.position = Vector2(cx - plate_w * 0.5, 12)
+	score_plate.size = Vector2(plate_w, plate_h)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.063, 0.067, 0.086, 0.85)
+	sb.set_corner_radius_all(8)
+	score_plate.add_theme_stylebox_override("panel", sb)
+	
+	# Score label: "2 - 1" centered in plate
+	score_label.position = Vector2(cx - plate_w * 0.5, 18)
+	score_label.size = Vector2(plate_w, 44)
 	score_label.add_theme_color_override("font_color", Color.WHITE)
 	score_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	score_label.add_theme_constant_override("outline_size", 6)
 	
-	clock_label.position = Vector2(570, 75)
-	clock_label.size = Vector2(300, 40)
+	# Clock label below score
+	clock_label.position = Vector2(cx - plate_w * 0.5, 52)
+	clock_label.size = Vector2(plate_w, 28)
 	clock_label.add_theme_color_override("font_color", Color("#B7F52B"))
 	clock_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	clock_label.add_theme_constant_override("outline_size", 4)
 	
+	# Target label ("FIRST TO 5") below clock
+	target_label.position = Vector2(cx - plate_w * 0.5, 84)
+	target_label.size = Vector2(plate_w, 20)
+	target_label.add_theme_color_override("font_color", Color("#F4F0E8"))
+	target_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	target_label.add_theme_constant_override("outline_size", 3)
+	
 	# Right-side hold bar
-	hold_bar.position = Vector2(1240, 380)
+	hold_bar.position = Vector2(vp.x - 200, vp.y * 0.47)
 	hold_bar.size = Vector2(180, 24)
 	
 	# Center banner
-	banner.position = Vector2(320, 140)
+	banner.position = Vector2(cx - 400, 140)
 	banner.size = Vector2(800, 80)
 	banner.add_theme_color_override("font_color", Color("#FF2E91"))
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	banner.add_theme_constant_override("outline_size", 8)
 	
 	# Bottom-center boost bar
-	boost_bar.position = Vector2(620, 760)
+	boost_bar.position = Vector2(cx - 100, vp.y - 50)
 	boost_bar.size = Vector2(200, 20)
 	
 	# Bottom-left role label
-	role_label.position = Vector2(20, 760)
+	role_label.position = Vector2(20, vp.y - 50)
 	role_label.size = Vector2(300, 40)
 	role_label.add_theme_color_override("font_color", Color.WHITE)
 	role_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	role_label.add_theme_constant_override("outline_size", 4)
+
+
 
 
 func update(sim: MatchSim, human_id: int, paused: bool) -> void:
