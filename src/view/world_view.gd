@@ -26,26 +26,11 @@ func _ready() -> void:
 	add_child(arena_view)
 
 	for i in 10:
-		var s := SkaterState.new(i)
 		var node := Node3D.new()
 		node.name = "Skater%d" % i
-		var body := MeshInstance3D.new()
-		var cap := CapsuleMesh.new()
-		cap.height = 1.8
-		cap.radius = 0.45
-		body.mesh = cap
-		body.position = Vector3(0, 0.9, 0)
-		var bm := StandardMaterial3D.new()
-		bm.albedo_color = Color("#FF2E91") if i < 5 else Color("#B7F52B")
-		body.material_override = bm
-		node.add_child(body)
-		var nose := MeshInstance3D.new()
-		var nbox := BoxMesh.new()
-		nbox.size = Vector3(0.3, 0.3, 0.5)
-		nose.mesh = nbox
-		nose.position = Vector3(0, 1.2, 0.55)
-		nose.material_override = bm
-		node.add_child(nose)
+		var figure: Node3D = load("res://src/view/skater_view.gd").new()
+		figure.name = "Figure"
+		node.add_child(figure)
 		var label := Label3D.new()
 		label.text = SimConfig.ROLE_NAMES[i % 5].substr(0, 1)
 		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -84,12 +69,14 @@ func _ready() -> void:
 	add_child(ball_node)
 
 
-func update(sim: MatchSim, human: int) -> void:
+func update(sim: MatchSim, human: int, delta: float = 0.0) -> void:
 	for i in 10:
 		var s: SkaterState = sim.skaters[i]
 		var node: Node3D = skater_nodes[i]
 		node.position = Vector3(s.pos.x, 0, s.pos.y)
 		node.rotation = Vector3(0, -atan2(s.facing.x, s.facing.y), 0)
+		var figure: Node3D = node.get_node("Figure")
+		figure.update(s, delta)
 	ring.position = Vector3(sim.skaters[human].pos.x, 0.05, sim.skaters[human].pos.y)
 	ball_node.position = Vector3(sim.ball.pos.x, 0, sim.ball.pos.y)
 	arena_view.update_hold(sim.state.hold, sim.state.hold_id if sim.state.hold_id >= 0 else 0)

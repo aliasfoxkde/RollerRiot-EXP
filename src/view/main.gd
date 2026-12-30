@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 	if not paused:
 		_update_human_id()
 		sim.step({human_id: PlayerInput.build_command()})
-	world_view.update(sim, human_id)
+	world_view.update(sim, human_id, delta)
 	hud.update(sim, human_id, paused)
 	var minimap: Control = hud.get_node_or_null("Minimap")
 	if minimap:
