@@ -421,12 +421,14 @@ func _build_signs() -> void:
 		var label := Label3D.new()
 		label.text = "ROLLER RIOT"
 		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		label.font_size = 80
-		label.pixel_size = 0.03
-		label.outline_size = 24
+		label.font_size = 120
+		label.pixel_size = 0.05
+		label.outline_size = 32
 		label.modulate = track_design.accent_color
+		label.no_depth_test = true
 		label.position = Vector3(0, 8.0, z + (0.3 if end == 0 else -0.3))
-		label.rotation_degrees = Vector3(0, 0.0 if end == 0 else 180.0, 0)
+		# Far sign (end 0) faces -z toward camera; near sign (end 1) faces +z
+		label.rotation_degrees = Vector3(0, 180.0 if end == 0 else 0.0, 0)
 		add_child(label)
 
 
