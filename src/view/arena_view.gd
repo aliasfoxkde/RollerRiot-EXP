@@ -337,34 +337,34 @@ func _build_stands() -> void:
 func _build_lights() -> void:
 	var tower_mat := StandardMaterial3D.new()
 	tower_mat.albedo_color = Color("#0A0A12")
-	tower_mat.metallic = 0.7
-	tower_mat.roughness = 0.4
+	tower_mat.metallic = 0.8
+	tower_mat.roughness = 0.3
 	var lamp_mat := StandardMaterial3D.new()
 	lamp_mat.albedo_color = Color("#FFF8E0")
 	lamp_mat.emission_enabled = true
 	lamp_mat.emission = Color("#FFF8E0")
-	lamp_mat.emission_energy_multiplier = 5.0
+	lamp_mat.emission_energy_multiplier = 6.0
 	lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
 	for corner in 4:
-		var x := hw + 4.0 if corner % 2 == 0 else -hw - 4.0
-		var z := hl + 4.0 if corner < 2 else -hl - 4.0
+		var x := hw + 5.0 if corner % 2 == 0 else -hw - 5.0
+		var z := hl + 5.0 if corner < 2 else -hl - 5.0
 		var tower := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.25
-		cyl.bottom_radius = 0.35
-		cyl.height = 10.0
+		cyl.top_radius = 0.3
+		cyl.bottom_radius = 0.4
+		cyl.height = 12.0
 		tower.mesh = cyl
-		tower.position = Vector3(x, 5.0, z)
+		tower.position = Vector3(x, 6.0, z)
 		tower.material_override = tower_mat
 		add_child(tower)
 		var lamp := MeshInstance3D.new()
 		var sph := SphereMesh.new()
-		sph.radius = 0.6
-		sph.height = 1.2
+		sph.radius = 0.7
+		sph.height = 1.4
 		lamp.mesh = sph
-		lamp.position = Vector3(x, 10.2, z)
+		lamp.position = Vector3(x, 12.2, z)
 		lamp.material_override = lamp_mat
 		add_child(lamp)
 
