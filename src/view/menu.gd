@@ -5,6 +5,7 @@ signal quit_game
 
 var splash_timer := 0.0
 var in_menu := true
+var splash_fading := false
 var selected_track: TrackSystem.TrackDesign
 var track_menu_ref
 
@@ -23,6 +24,7 @@ func _build_splash() -> void:
 	add_child(splash)
 
 	var title := Label.new()
+	title.name = "Title"
 	title.text = "ROLLER RIOT"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -32,6 +34,7 @@ func _build_splash() -> void:
 	splash.add_child(title)
 
 	var subtitle := Label.new()
+	subtitle.name = "Subtitle"
 	subtitle.text = "5v5 Roller Derby Arena"
 	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -40,6 +43,16 @@ func _build_splash() -> void:
 	subtitle.position = Vector2(0, 450)
 	subtitle.size = Vector2(1440, 60)
 	splash.add_child(subtitle)
+
+	# Fade in the splash
+	splash.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(splash, "modulate:a", 1.0, 0.5)
+	# Fade in the title with a slight delay
+	title.modulate.a = 0.0
+	var title_tween := create_tween()
+	title_tween.tween_interval(0.2)
+	title_tween.tween_property(title, "modulate:a", 1.0, 0.4)
 
 
 func _build_menu() -> void:
@@ -81,11 +94,14 @@ func _build_menu() -> void:
 func _process(delta: float) -> void:
 	if in_menu:
 		splash_timer += delta
-		if splash_timer > 0.5:
-			_show_menu()
 		# Auto-start after 1 second only under the screenshot tool
 		if splash_timer > 1.0 and _is_shot_tool():
 			_on_start()
+			return
+		# Show splash for 2 seconds, then fade out to menu
+		if splash_timer > 2.0 and not splash_fading:
+			splash_fading = true
+			_fade_out_splash()
 
 
 func _is_shot_tool() -> bool:
@@ -100,6 +116,16 @@ func _show_menu() -> void:
 	var menu := get_node_or_null("Menu")
 	if menu:
 		menu.visible = true
+
+
+func _fade_out_splash() -> void:
+	var splash := get_node_or_null("Splash")
+	if splash == null:
+		_show_menu()
+		return
+	var tween := create_tween()
+	tween.tween_property(splash, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(_show_menu)
 
 
 func _on_start() -> void:
