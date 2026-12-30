@@ -14,5 +14,6 @@ Comic cel-shaded style using code only.
 | P5-06 | [Stadium dressing](P5-06-stadium.md) | visual |
 | P5-07 | [Impact and goal effects](P5-07-effects.md) | visual |
 | P5-08 | [Sound](P5-08-audio.md) | visual |
+| P5-09 | [Browser check of the live build](P5-09-browser-check.md) | visual |
 
 `auto`: the tests decide. `visual`: a human must look.

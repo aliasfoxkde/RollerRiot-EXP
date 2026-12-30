@@ -14,5 +14,6 @@ A human can play a full match with placeholder shapes. This is the first real mi
 | P4-06 | [Pause and restart](P4-06-flow.md) | auto |
 | P4-07 | [HUD](P4-07-hud.md) | auto |
 | P4-08 | [Minimap and first human playtest](P4-08-playtest.md) | visual |
+| P4-09 | [Web export and GitHub Pages](P4-09-web-export.md) | visual |
 
 `auto`: the tests decide. `visual`: a human must look.

@@ -311,6 +311,17 @@
   "path": "tasks/phase-4-play/P4-08-playtest.md"
  },
  {
+  "id": "P4-09",
+  "title": "Web export and GitHub Pages",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "export_presets.cfg",
+   ".github/workflows/pages.yml"
+  ],
+  "path": "tasks/phase-4-play/P4-09-web-export.md"
+ },
+ {
   "id": "P5-01",
   "title": "Arena shell",
   "kind": "visual",
@@ -393,6 +404,14 @@
   "path": "tasks/phase-5-look/P5-08-audio.md"
  },
  {
+  "id": "P5-09",
+  "title": "Browser check of the live build",
+  "kind": "visual",
+  "tests": [],
+  "files": [],
+  "path": "tasks/phase-5-look/P5-09-browser-check.md"
+ },
+ {
   "id": "P6-01",
   "title": "HUMAN: obtain a rigged character",
   "kind": "visual",
@@ -431,6 +450,14 @@
    "src/view/skater_view.gd"
   ],
   "path": "tasks/phase-6-art/P6-04-variants.md"
+ },
+ {
+  "id": "P6-05",
+  "title": "Browser check of the live build",
+  "kind": "visual",
+  "tests": [],
+  "files": [],
+  "path": "tasks/phase-6-art/P6-05-browser-check.md"
  },
  {
   "id": "P7-01",
@@ -481,5 +508,13 @@
    "docs/known-issues.md"
   ],
   "path": "tasks/phase-7-release/P7-05-final.md"
+ },
+ {
+  "id": "P7-06",
+  "title": "Browser check of the live build",
+  "kind": "visual",
+  "tests": [],
+  "files": [],
+  "path": "tasks/phase-7-release/P7-06-browser-check.md"
  }
 ]

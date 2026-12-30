@@ -1,6 +1,6 @@
 {
  "src/sim/sim_config.gd": "28ec841c3046608102c9327bcb671ee7f5a93c9059c3f74484bafeeaa799d397",
- "tasks/tasks.json": "fd0576f9f7cad759aad6af6a09ea34010cc422223868ecebd5fdfe343581c0eb",
+ "tasks/tasks.json": "ebb910b9807d4995cbb1cb7f54f41c32a602b069f240d9b63d76469df7f9467e",
  "tests/cmd_case.gd": "347be1df94c792ce648c304a9392e1bbf1127bba5f7be6cf5c32b634a30d41c8",
  "tests/runner.gd": "4e31ec03e716acddaf9cbf293d253ffd3fafb23ec8ee51c470fdd6a49667a6ac",
  "tests/runner.tscn": "ea0d45a9845ed94752afa5788ca394835cebeed727289db87384ba0e03da92c0",
