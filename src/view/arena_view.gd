@@ -34,13 +34,13 @@ func _build_floor() -> void:
 
 func _create_track_texture() -> ImageTexture:
 	# Create a simple procedural track texture with some variation
-	var img := Image.create(256, 256, false, Image.FORMAT_RGB8)
+	var img := Image.create(512, 512, false, Image.FORMAT_RGB8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
 	
-	for y in 256:
-		for x in 256:
-			var noise := rng.randf() * 0.1
+	for y in 512:
+		for x in 512:
+			var noise := rng.randf() * 0.15
 			var base := Color("#1A1A24")
 			img.set_pixel(x, y, base.lightened(noise))
 	
