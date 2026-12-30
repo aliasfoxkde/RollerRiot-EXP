@@ -28,6 +28,9 @@ func _ready() -> void:
 	var audio: Node = load("res://src/view/audio.gd").new()
 	audio.name = "Audio"
 	add_child(audio)
+	var settings: Node = load("res://src/view/settings.gd").new()
+	settings.name = "Settings"
+	add_child(settings)
 	var minimap: Control = load("res://src/view/minimap.gd").new()
 	minimap.name = "Minimap"
 	minimap.position = Vector2(1440 - 170, 810 - 270)
