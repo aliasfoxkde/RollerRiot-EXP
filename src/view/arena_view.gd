@@ -262,6 +262,9 @@ func _build_markings() -> void:
 		arrow.position = Vector3(0, 0.013, centre.y * 0.55)
 		var arm := StandardMaterial3D.new()
 		arm.albedo_color = zone_col
+		arm.emission_enabled = true
+		arm.emission = zone_col
+		arm.emission_energy_multiplier = 2.0
 		arm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		arm.cull_mode = BaseMaterial3D.CULL_DISABLED
 		arrow.material_override = arm
