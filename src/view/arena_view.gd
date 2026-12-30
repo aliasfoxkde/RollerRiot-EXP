@@ -315,9 +315,14 @@ func _build_stands() -> void:
 
 func _build_lights() -> void:
 	var tower_mat := StandardMaterial3D.new()
-	tower_mat.albedo_color = Color("#101116")
+	tower_mat.albedo_color = Color("#0A0A12")
+	tower_mat.metallic = 0.7
+	tower_mat.roughness = 0.4
 	var lamp_mat := StandardMaterial3D.new()
 	lamp_mat.albedo_color = Color("#FFF8E0")
+	lamp_mat.emission_enabled = true
+	lamp_mat.emission = Color("#FFF8E0")
+	lamp_mat.emission_energy_multiplier = 5.0
 	lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
@@ -326,47 +331,52 @@ func _build_lights() -> void:
 		var z := hl + 4.0 if corner < 2 else -hl - 4.0
 		var tower := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.2
-		cyl.bottom_radius = 0.3
-		cyl.height = 8.0
+		cyl.top_radius = 0.25
+		cyl.bottom_radius = 0.35
+		cyl.height = 10.0
 		tower.mesh = cyl
-		tower.position = Vector3(x, 4.0, z)
+		tower.position = Vector3(x, 5.0, z)
 		tower.material_override = tower_mat
 		add_child(tower)
 		var lamp := MeshInstance3D.new()
 		var sph := SphereMesh.new()
-		sph.radius = 0.5
-		sph.height = 1.0
+		sph.radius = 0.6
+		sph.height = 1.2
 		lamp.mesh = sph
-		lamp.position = Vector3(x, 8.2, z)
+		lamp.position = Vector3(x, 10.2, z)
 		lamp.material_override = lamp_mat
 		add_child(lamp)
 
 
 func _build_signs() -> void:
 	var sign_mat := StandardMaterial3D.new()
-	sign_mat.albedo_color = Color("#101116")
+	sign_mat.albedo_color = Color("#0A0A12")
+	sign_mat.metallic = 0.6
+	sign_mat.roughness = 0.5
 	var text_mat := StandardMaterial3D.new()
 	text_mat.albedo_color = Color("#FF2E91")
+	text_mat.emission_enabled = true
+	text_mat.emission = Color("#FF2E91")
+	text_mat.emission_energy_multiplier = 3.0
 	text_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hl := SimConfig.HALF_LENGTH
 	for end in 2:
 		var z := hl + 6.0 if end == 0 else -hl - 6.0
 		var board := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(12.0, 2.0, 0.3)
+		box.size = Vector3(14.0, 2.5, 0.4)
 		board.mesh = box
-		board.position = Vector3(0, 6.0, z)
+		board.position = Vector3(0, 7.0, z)
 		board.material_override = sign_mat
 		add_child(board)
 		var label := Label3D.new()
 		label.text = "ROLLER RIOT"
 		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		label.font_size = 64
-		label.pixel_size = 0.02
-		label.outline_size = 16
+		label.font_size = 72
+		label.pixel_size = 0.025
+		label.outline_size = 20
 		label.modulate = Color("#FF2E91")
-		label.position = Vector3(0, 6.0, z + (0.2 if end == 0 else -0.2))
+		label.position = Vector3(0, 7.0, z + (0.25 if end == 0 else -0.25))
 		label.rotation_degrees = Vector3(0, 0.0 if end == 0 else 180.0, 0)
 		add_child(label)
 
