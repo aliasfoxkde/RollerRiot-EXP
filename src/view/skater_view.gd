@@ -25,12 +25,16 @@ func _ready() -> void:
 func _build_figure() -> void:
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
+	body_mat.next_pass = load("res://src/view/outline.gdshader")
 	var skin_mat := StandardMaterial3D.new()
 	skin_mat.albedo_color = Color("#F4D7B0")
+	skin_mat.next_pass = load("res://src/view/outline.gdshader")
 	var dark_mat := StandardMaterial3D.new()
 	dark_mat.albedo_color = Color("#101116")
+	dark_mat.next_pass = load("res://src/view/outline.gdshader")
 	var wheel_mat := StandardMaterial3D.new()
 	wheel_mat.albedo_color = Color("#36D9F2")
+	wheel_mat.next_pass = load("res://src/view/outline.gdshader")
 
 	pelvis = Node3D.new()
 	pelvis.position = Vector3(0, 0.9, 0)
