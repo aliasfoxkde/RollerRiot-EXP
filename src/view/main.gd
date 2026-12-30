@@ -61,6 +61,9 @@ func _ready() -> void:
 
 func _on_start_game() -> void:
 	game_started = true
+	# Apply selected track to arena
+	if menu.selected_track:
+		world_view.arena_view.apply_track(menu.selected_track)
 	world_view.visible = true
 	hud.visible = true
 	if replay_system:

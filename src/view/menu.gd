@@ -5,6 +5,8 @@ signal quit_game
 
 var splash_timer := 0.0
 var in_menu := true
+var selected_track: TrackSystem.TrackDesign
+var track_menu_ref
 
 
 func _ready() -> void:
@@ -131,12 +133,12 @@ func _on_track_select() -> void:
 	add_child(track_menu)
 	visible = false
 	track_menu.track_selected.connect(_on_track_selected)
+	track_menu_ref = track_menu
 
 
 func _on_track_selected(track_name: String) -> void:
-	# Store selected track for game to use
-	# TODO: Pass track to game
-	pass
+	selected_track = track_menu_ref.get_track(track_name)
+	visible = true
 
 
 func _on_quit() -> void:

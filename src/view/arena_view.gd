@@ -2,9 +2,16 @@ extends Node3D
 
 var hold_ring: MeshInstance3D
 var hold_ring_team := 0
+var track_design: TrackSystem.TrackDesign
 
 
 func _ready() -> void:
+	if track_design == null:
+		track_design = TrackSystem.new().available_tracks[0]
+	_build_all()
+
+
+func _build_all() -> void:
 	_build_floor()
 	_build_track_markings()
 	_build_walls()
@@ -13,6 +20,15 @@ func _ready() -> void:
 	_build_lights()
 	_build_signs()
 	_build_skyline()
+
+
+func apply_track(track: TrackSystem.TrackDesign) -> void:
+	track_design = track
+	# Rebuild the arena with the new track colors
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	_build_all()
 
 
 func _build_floor() -> void:
@@ -24,7 +40,7 @@ func _build_floor() -> void:
 	plane.subdivide_depth = 30
 	floor_mesh.mesh = plane
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color("#1A1A24")
+	fm.albedo_color = track_design.floor_color
 	fm.metallic = 0.4
 	fm.roughness = 0.6
 	fm.albedo_texture = _create_track_texture()
@@ -41,18 +57,18 @@ func _create_track_texture() -> ImageTexture:
 	for y in 512:
 		for x in 512:
 			var noise := rng.randf() * 0.15
-			var base := Color("#1A1A24")
+			var base := track_design.floor_color
 			img.set_pixel(x, y, base.lightened(noise))
 	
 	return ImageTexture.create_from_image(img)
 
 
 func _build_track_markings() -> void:
-	# Track border (pink neon)
+	# Track border (accent neon)
 	var border_mat := StandardMaterial3D.new()
-	border_mat.albedo_color = Color("#FF2E91")
+	border_mat.albedo_color = track_design.accent_color
 	border_mat.emission_enabled = true
-	border_mat.emission = Color("#FF2E91")
+	border_mat.emission = track_design.accent_color
 	border_mat.emission_energy_multiplier = 4.0
 	border_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
@@ -80,11 +96,11 @@ func _build_track_markings() -> void:
 		border.material_override = border_mat
 		add_child(border)
 	
-	# Lane markings (lime green)
+	# Lane markings (lane color)
 	var lane_mat := StandardMaterial3D.new()
-	lane_mat.albedo_color = Color("#B7F52B")
+	lane_mat.albedo_color = track_design.lane_color
 	lane_mat.emission_enabled = true
-	lane_mat.emission = Color("#B7F52B")
+	lane_mat.emission = track_design.lane_color
 	lane_mat.emission_energy_multiplier = 3.0
 	lane_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
@@ -104,9 +120,9 @@ func _build_walls() -> void:
 	wall_mat.metallic = 0.8
 	wall_mat.roughness = 0.3
 	var stripe_mat := StandardMaterial3D.new()
-	stripe_mat.albedo_color = Color("#FF2E91")
+	stripe_mat.albedo_color = track_design.accent_color
 	stripe_mat.emission_enabled = true
-	stripe_mat.emission = Color("#FF2E91")
+	stripe_mat.emission = track_design.accent_color
 	stripe_mat.emission_energy_multiplier = 6.0
 	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
@@ -160,9 +176,9 @@ func _build_walls() -> void:
 		ring.mesh = torus
 		ring.position = Vector3(cx, wall_h * 1.7, cz)
 		var ring_mat := StandardMaterial3D.new()
-		ring_mat.albedo_color = Color("#B7F52B")
+		ring_mat.albedo_color = track_design.lane_color
 		ring_mat.emission_enabled = true
-		ring_mat.emission = Color("#B7F52B")
+		ring_mat.emission = track_design.lane_color
 		ring_mat.emission_energy_multiplier = 5.0
 		ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ring.material_override = ring_mat
@@ -198,9 +214,9 @@ func _build_markings() -> void:
 	
 	# Pivot line markers (small dashes across centre line)
 	var pivot_mat := StandardMaterial3D.new()
-	pivot_mat.albedo_color = Color("#FF2E91")
+	pivot_mat.albedo_color = track_design.accent_color
 	pivot_mat.emission_enabled = true
-	pivot_mat.emission = Color("#FF2E91")
+	pivot_mat.emission = track_design.accent_color
 	pivot_mat.emission_energy_multiplier = 3.0
 	pivot_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
@@ -214,7 +230,7 @@ func _build_markings() -> void:
 		add_child(pivot_mark)
 
 	for team in 2:
-		var zone_col := Color("#FF2E91") if team == 0 else Color("#B7F52B")
+		var zone_col := track_design.accent_color if team == 0 else track_design.lane_color
 		var centre := Arena.zone_center(team)
 		var disc := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
@@ -277,9 +293,9 @@ func _build_markings() -> void:
 	hold_ring.mesh = ht
 	hold_ring.position = Vector3(0, 0.02, Arena.zone_center(0).y)
 	var hm := StandardMaterial3D.new()
-	hm.albedo_color = Color("#FF2E91")
+	hm.albedo_color = track_design.accent_color
 	hm.emission_enabled = true
-	hm.emission = Color("#FF2E91")
+	hm.emission = track_design.accent_color
 	hm.emission_energy_multiplier = 3.0
 	hm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	hold_ring.material_override = hm
@@ -387,9 +403,9 @@ func _build_signs() -> void:
 	sign_mat.metallic = 0.7
 	sign_mat.roughness = 0.4
 	var text_mat := StandardMaterial3D.new()
-	text_mat.albedo_color = Color("#FF2E91")
+	text_mat.albedo_color = track_design.accent_color
 	text_mat.emission_enabled = true
-	text_mat.emission = Color("#FF2E91")
+	text_mat.emission = track_design.accent_color
 	text_mat.emission_energy_multiplier = 4.0
 	text_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hl := SimConfig.HALF_LENGTH
@@ -408,7 +424,7 @@ func _build_signs() -> void:
 		label.font_size = 80
 		label.pixel_size = 0.03
 		label.outline_size = 24
-		label.modulate = Color("#FF2E91")
+		label.modulate = track_design.accent_color
 		label.position = Vector3(0, 8.0, z + (0.3 if end == 0 else -0.3))
 		label.rotation_degrees = Vector3(0, 0.0 if end == 0 else 180.0, 0)
 		add_child(label)
