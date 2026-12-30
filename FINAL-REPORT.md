@@ -29,8 +29,12 @@ project follows a layered architecture:
 
 ### View
 - 3D arena with floor, walls, zone markings, centre circle, direction arrows.
-- Articulated skater figures with procedural skating animation (stride, lean,
-  crouch, arm thrust, spin, fall pose).
+- **Rigged humanoid characters** (CC0 model from Quaternius Ultimate Animated
+  Character Pack) with 17 animations including Idle, Run, Walk, Punch, Victory,
+  Death, Roll.
+- Animations mapped to game states: idle, skate (Run), push (Punch), stunned
+  (Death), celebrate (Victory).
+- Team colors applied via material tinting (30% blend with team color).
 - Stadium dressing: stepped stands, crowd (400 instances), light towers, "ROLLER
   RIOT" signs, skyline, blue sky.
 - Toon shading with outlines (inverted hull technique).
@@ -73,7 +77,8 @@ project follows a layered architecture:
 - **Result:** PASS, no console errors.
 
 ### Screenshots
-- `shots/shot_6.png`, `shots/shot_15.png`: Local Godot editor screenshots.
+- `shots/shot_6.png`, `shots/shot_15.png`: Local Godot editor screenshots showing
+  rigged humanoid characters with team colors.
 - `shots/web_check.png`: Live build screenshot from Playwright.
 
 ## What Is Unverified
@@ -86,8 +91,9 @@ The following require human playtesting and cannot be verified automatically:
 2. **Sound quality**: Procedural audio is generated and plays without errors, but
    whether the sounds are pleasant or annoying requires human listening.
 
-3. **Visual polish**: The game uses primitive figures and procedural animation.
-   Whether this looks good or needs art assets requires human judgment.
+3. **Visual polish**: The game uses a CC0 rigged humanoid model with team color
+   tinting. Whether this matches the reference art in `docs/reference/` requires
+   human judgment.
 
 4. **Gamepad support**: Input actions are defined, but gamepad support has not
    been tested with real hardware.
@@ -102,9 +108,15 @@ automated testing.
 
 ## Art Assets
 
-No rigged character models were obtained. The game uses primitive figures
-(BoxMesh, SphereMesh, CapsuleMesh) built in code. This is documented in
-`assets/LICENSES.md`.
+**Rigged character model obtained:**
+- File: `assets/models/skater.glb`
+- Source: https://cdn.cinevva.com/assets/packs/quaternius/ultimate-animated-characters/Casual_Female.glb
+- Author: Quaternius
+- Licence: CC0 1.0 (free for personal and commercial use, no attribution required)
+- Date: 2026-12-30
+- 17 animations including Idle, Run, Walk, Punch, Victory, Death, Roll
+
+Recorded in `assets/LICENSES.md`.
 
 ## Export Builds
 
@@ -125,7 +137,10 @@ RollerRiot-EXP/
 ├── tests/            # Automated tests (locked)
 ├── tools/            # Task runner (locked)
 ├── tasks/            # Task definitions (locked)
-├── assets/           # Art assets (none yet)
+├── assets/
+│   ├── models/
+│   │   └── skater.glb  # CC0 rigged character
+│   └── LICENSES.md
 ├── docs/             # Documentation
 ├── evidence/         # Task evidence files
 ├── scripts/          # Playwright check script
@@ -142,11 +157,11 @@ RollerRiot-EXP/
 - **P3**: Team AI.
 - **P4**: View, playtest, and web export.
 - **P5**: Look and feel (arena, skaters, animation, effects, audio).
-- **P6**: Art (no model obtained; primitives only).
+- **P6**: Art (CC0 rigged character model integrated).
 - **P7**: Release (settings, remapping, tutorial, export builds, known issues).
 
 ## Conclusion
 
 Roller Riot is a complete, playable 5v5 roller derby game with automated tests,
-procedural graphics and audio, and a live web build. The game is ready for human
-playtesting to evaluate fun, feel, and polish.
+rigged humanoid characters, procedural audio, and a live web build. The game is
+ready for human playtesting to evaluate fun, feel, and polish.
