@@ -76,3 +76,65 @@ func step(commands: Dictionary = {}) -> void:
 	Collision.separate(skaters)
 	for s: SkaterState in skaters:
 		Arena.confine(s)
+
+	for s: SkaterState in skaters:
+		var cmd: PlayerCommand = cmds.get(s.id, PlayerCommand.new())
+		if cmd.do_evade and s.stun_time <= 0:
+			Contact.try_evade(s)
+
+	var order: Array = range(10) if tick % 2 == 0 else range(9, -1, -1)
+	for id in order:
+		var s: SkaterState = skaters[id]
+		var cmd: PlayerCommand = cmds.get(s.id, PlayerCommand.new())
+		if not cmd.do_push:
+			continue
+		var victim := Contact.try_push(s, skaters, ball)
+		if victim != -1:
+			events.append({"type": "push", "id": s.id, "victim": victim})
+
+	for s: SkaterState in skaters:
+		var cmd: PlayerCommand = cmds.get(s.id, PlayerCommand.new())
+		if not cmd.do_pass or s.stun_time > 0:
+			continue
+		if ball.mode != BallState.Mode.CARRIED or ball.carrier != s.id:
+			continue
+		var aim := cmd.move if cmd.move.length() > 0.1 else s.facing
+		var t := Ball.pick_target(s, skaters, aim)
+		if Ball.throw_to(ball, s, t):
+			events.append({"type": "pass", "id": s.id, "target": t})
+
+	Ball.step(ball, skaters, dt)
+	var picked := Ball.try_pickup(ball, skaters)
+	if picked != -1:
+		events.append({"type": "pickup", "id": picked})
+
+	var team := Scoring.update_hold(state, ball, skaters, dt)
+	if team != -1:
+		_goal(team)
+		return
+
+	_clock(dt)
+
+
+func _goal(team: int) -> void:
+	state.score[team] += 1
+	events.append({"type": "goal", "team": team})
+	if state.overtime or state.score[team] >= SimConfig.TARGET_SCORE:
+		state.phase = MatchState.Phase.FINISHED
+		events.append({"type": "finished"})
+		return
+	state.phase = MatchState.Phase.GOAL
+	state.phase_time = SimConfig.GOAL_PAUSE_SECONDS
+
+
+func _clock(dt: float) -> void:
+	state.clock = maxf(0.0, state.clock - dt)
+	if state.clock > 0:
+		return
+	if not state.overtime and state.score[0] == state.score[1]:
+		state.overtime = true
+		state.clock = SimConfig.OVERTIME_SECONDS
+		events.append({"type": "overtime"})
+		return
+	state.phase = MatchState.Phase.FINISHED
+	events.append({"type": "finished"})
