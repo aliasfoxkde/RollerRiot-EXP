@@ -9,6 +9,7 @@ var game_started := false
 var world_view
 var hud
 var menu
+var replay_system
 
 
 func _ready() -> void:
@@ -18,6 +19,10 @@ func _ready() -> void:
 	add_child(menu)
 	menu.start_game.connect(_on_start_game)
 	menu.quit_game.connect(_on_quit_game)
+	
+	# Start recording replay
+	if replay_system:
+		replay_system.start_recording()
 	
 	# Create game world (hidden until start)
 	sim = MatchSim.new(seed_value)
@@ -53,6 +58,9 @@ func _ready() -> void:
 	var powerup_system: Node = load("res://src/view/powerup_system.gd").new()
 	powerup_system.name = "PowerUpSystem"
 	add_child(powerup_system)
+	replay_system = load("res://src/view/replay_system.gd").new()
+	replay_system.name = "ReplaySystem"
+	add_child(replay_system)
 
 
 func _on_start_game() -> void:
@@ -73,6 +81,11 @@ func _physics_process(delta: float) -> void:
 	if not paused:
 		_update_human_id()
 		sim.step({human_id: PlayerInput.build_command()})
+	
+	# Record replay frames
+	if replay_system and replay_system.recording:
+		replay_system.record_frame(sim, delta)
+	
 	world_view.update(sim, human_id, delta)
 	hud.update(sim, human_id, paused)
 	var effects := get_node_or_null("Effects")
@@ -112,3 +125,7 @@ func new_match() -> void:
 	sim = MatchSim.new(seed_value)
 	human_id = 0
 	paused = false
+	
+	# Start recording replay
+	if replay_system:
+		replay_system.start_recording()
