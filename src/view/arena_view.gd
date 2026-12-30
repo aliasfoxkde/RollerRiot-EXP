@@ -372,32 +372,32 @@ func _build_lights() -> void:
 func _build_signs() -> void:
 	var sign_mat := StandardMaterial3D.new()
 	sign_mat.albedo_color = Color("#0A0A12")
-	sign_mat.metallic = 0.6
-	sign_mat.roughness = 0.5
+	sign_mat.metallic = 0.7
+	sign_mat.roughness = 0.4
 	var text_mat := StandardMaterial3D.new()
 	text_mat.albedo_color = Color("#FF2E91")
 	text_mat.emission_enabled = true
 	text_mat.emission = Color("#FF2E91")
-	text_mat.emission_energy_multiplier = 3.0
+	text_mat.emission_energy_multiplier = 4.0
 	text_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	var hl := SimConfig.HALF_LENGTH
 	for end in 2:
 		var z := hl + 6.0 if end == 0 else -hl - 6.0
 		var board := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(14.0, 2.5, 0.4)
+		box.size = Vector3(16.0, 3.0, 0.5)
 		board.mesh = box
-		board.position = Vector3(0, 7.0, z)
+		board.position = Vector3(0, 8.0, z)
 		board.material_override = sign_mat
 		add_child(board)
 		var label := Label3D.new()
 		label.text = "ROLLER RIOT"
 		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
-		label.font_size = 72
-		label.pixel_size = 0.025
-		label.outline_size = 20
+		label.font_size = 80
+		label.pixel_size = 0.03
+		label.outline_size = 24
 		label.modulate = Color("#FF2E91")
-		label.position = Vector3(0, 7.0, z + (0.25 if end == 0 else -0.25))
+		label.position = Vector3(0, 8.0, z + (0.3 if end == 0 else -0.3))
 		label.rotation_degrees = Vector3(0, 0.0 if end == 0 else 180.0, 0)
 		add_child(label)
 
