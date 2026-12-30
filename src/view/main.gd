@@ -25,6 +25,9 @@ func _ready() -> void:
 	var effects: Node3D = load("res://src/view/effects.gd").new()
 	effects.name = "Effects"
 	add_child(effects)
+	var audio: Node = load("res://src/view/audio.gd").new()
+	audio.name = "Audio"
+	add_child(audio)
 	var minimap: Control = load("res://src/view/minimap.gd").new()
 	minimap.name = "Minimap"
 	minimap.position = Vector2(1440 - 170, 810 - 270)
@@ -44,6 +47,9 @@ func _physics_process(delta: float) -> void:
 	var effects := get_node_or_null("Effects")
 	if effects:
 		effects.update(sim, delta)
+	var audio := get_node_or_null("Audio")
+	if audio:
+		audio.update(sim)
 	var minimap: Control = hud.get_node_or_null("Minimap")
 	if minimap:
 		minimap.sim = sim
