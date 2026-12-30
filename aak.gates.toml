@@ -1,0 +1,19 @@
+# AAK gates for Roller Riot.
+# Each gate must pass on the current code and fail when a defect is planted.
+
+[[gate]]
+name = "lint"
+cmd = "gdlint src/"
+canary_path = "src/aak_canary_lint.gd"
+canary_text = """extends Node
+func _ready():
+    var x = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"""
+
+[[gate]]
+name = "test"
+cmd = "gdlint src/ && python3 tools/rr.py check P6-02"
+canary_path = "src/aak_canary_test.gd"
+canary_text = """extends Node
+
+func _ready(
+"""

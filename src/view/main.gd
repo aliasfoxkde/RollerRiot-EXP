@@ -19,7 +19,7 @@ func _ready() -> void:
 	add_child(menu)
 	menu.start_game.connect(_on_start_game)
 	menu.quit_game.connect(_on_quit_game)
-	
+
 	# Create game world (hidden until start)
 	sim = MatchSim.new(seed_value)
 	world_view = load("res://src/view/world_view.gd").new()
@@ -79,11 +79,11 @@ func _physics_process(delta: float) -> void:
 		paused = not paused
 	if Input.is_action_just_pressed("restart") and sim.state.phase == MatchState.Phase.FINISHED:
 		new_match()
-	
+
 	# Trigger replay on goal
 	if Input.is_action_just_pressed("replay") and replay_system and not replay_system.replay_mode:
 		replay_system.trigger_replay("goal")
-	
+
 	if not paused:
 		if replay_system and replay_system.replay_mode:
 			# Playback: advance replay, skip live sim
@@ -95,7 +95,7 @@ func _physics_process(delta: float) -> void:
 			# Record replay frames
 			if replay_system and replay_system.recording:
 				replay_system.record_frame(sim, delta)
-	
+
 	_render_world(delta)
 	hud.update(sim, human_id, paused)
 	var effects := get_node_or_null("Effects")
@@ -157,7 +157,7 @@ func new_match() -> void:
 	sim = MatchSim.new(seed_value)
 	human_id = 0
 	paused = false
-	
+
 	# Start recording replay
 	if replay_system:
 		replay_system.start_recording()

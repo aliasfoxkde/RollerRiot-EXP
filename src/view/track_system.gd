@@ -26,7 +26,7 @@ func _initialize_tracks() -> void:
 	classic.powerup_density = 0.5
 	classic.crowd_density = 0.6
 	available_tracks.append(classic)
-	
+
 	# Track 2: Neon Circuit (Medium)
 	var neon := TrackDesign.new()
 	neon.name = "Neon Circuit"
@@ -40,7 +40,7 @@ func _initialize_tracks() -> void:
 	neon.powerup_density = 0.7
 	neon.crowd_density = 0.8
 	available_tracks.append(neon)
-	
+
 	# Track 3: Inferno Ring (Hard)
 	var inferno := TrackDesign.new()
 	inferno.name = "Inferno Ring"
@@ -54,7 +54,7 @@ func _initialize_tracks() -> void:
 	inferno.powerup_density = 0.9
 	inferno.crowd_density = 1.0
 	available_tracks.append(inferno)
-	
+
 	# Track 4: Thunder Dome (Expert)
 	var thunder := TrackDesign.new()
 	thunder.name = "Thunder Dome"
@@ -68,7 +68,7 @@ func _initialize_tracks() -> void:
 	thunder.powerup_density = 1.0
 	thunder.crowd_density = 1.0
 	available_tracks.append(thunder)
-	
+
 	current_track = available_tracks[0]
 
 

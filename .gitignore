@@ -1,5 +1,7 @@
 shots/
 .godot/
+.aak/
+.aak-worktree/
 *.tmp
 tests/*.uid
 tools/*.uid

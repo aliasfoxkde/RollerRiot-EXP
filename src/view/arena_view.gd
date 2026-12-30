@@ -53,13 +53,13 @@ func _create_track_texture() -> ImageTexture:
 	var img := Image.create(512, 512, false, Image.FORMAT_RGB8)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
-	
+
 	for y in 512:
 		for x in 512:
 			var noise := rng.randf() * 0.15
 			var base := track_design.floor_color
 			img.set_pixel(x, y, base.lightened(noise))
-	
+
 	return ImageTexture.create_from_image(img)
 
 
@@ -71,10 +71,10 @@ func _build_track_markings() -> void:
 	border_mat.emission = track_design.accent_color
 	border_mat.emission_energy_multiplier = 4.0
 	border_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	
+
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
-	
+
 	# Outer border lines
 	for side in 4:
 		var border := MeshInstance3D.new()
@@ -95,7 +95,7 @@ func _build_track_markings() -> void:
 		border.mesh = box
 		border.material_override = border_mat
 		add_child(border)
-	
+
 	# Lane markings (lane color)
 	var lane_mat := StandardMaterial3D.new()
 	lane_mat.albedo_color = track_design.lane_color
@@ -103,7 +103,7 @@ func _build_track_markings() -> void:
 	lane_mat.emission = track_design.lane_color
 	lane_mat.emission_energy_multiplier = 3.0
 	lane_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	
+
 	for i in range(-2, 3):
 		var lane := MeshInstance3D.new()
 		var box := BoxMesh.new()
@@ -167,7 +167,7 @@ func _build_walls() -> void:
 		post.position = Vector3(cx, wall_h * 1.0, cz)
 		post.material_override = wall_mat
 		add_child(post)
-		
+
 		# Add neon ring around post
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
@@ -211,7 +211,7 @@ func _build_markings() -> void:
 	circle.position = Vector3(0, 0.015, 0)
 	circle.material_override = line_mat
 	add_child(circle)
-	
+
 	# Pivot line markers (small dashes across centre line)
 	var pivot_mat := StandardMaterial3D.new()
 	pivot_mat.albedo_color = track_design.accent_color
@@ -219,7 +219,7 @@ func _build_markings() -> void:
 	pivot_mat.emission = track_design.accent_color
 	pivot_mat.emission_energy_multiplier = 3.0
 	pivot_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	
+
 	for i in range(-3, 4):
 		var pivot_mark := MeshInstance3D.new()
 		var pbox := BoxMesh.new()
@@ -451,7 +451,7 @@ func _build_skyline() -> void:
 		building.position = Vector3(cos(angle) * dist, h * 0.5, sin(angle) * dist)
 		building.material_override = skyline_mat
 		add_child(building)
-		
+
 		# Add some lit windows
 		if rng.randf() > 0.3:
 			var window_mat := StandardMaterial3D.new()
@@ -460,7 +460,7 @@ func _build_skyline() -> void:
 			window_mat.emission = Color("#FFF8E0")
 			window_mat.emission_energy_multiplier = 4.0
 			window_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			
+
 			var window := MeshInstance3D.new()
 			var wbox := BoxMesh.new()
 			wbox.size = Vector3(w * 0.5, h * 0.2, 0.2)

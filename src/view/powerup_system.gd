@@ -44,7 +44,7 @@ func _create_powerup_visual(powerup: PowerUp) -> void:
 	node.material_override = mat
 	add_child(node)
 	powerup_nodes[powerup] = node
-	
+
 	# Pulsing animation
 	var tween := create_tween()
 	tween.set_loops()
@@ -54,12 +54,12 @@ func _create_powerup_visual(powerup: PowerUp) -> void:
 
 func update(sim: MatchSim, delta: float) -> void:
 	spawn_timer += delta
-	
+
 	# Spawn new power-ups
 	if spawn_timer >= spawn_interval and powerups.size() < max_powerups:
 		spawn_timer = 0.0
 		_spawn_powerup(sim)
-	
+
 	# Check for collection
 	for powerup in powerups:
 		if powerup.collected:
@@ -68,7 +68,7 @@ func update(sim: MatchSim, delta: float) -> void:
 			var dist: float = skater.pos.distance_to(powerup.pos)
 			if dist < 1.5:  # Collection radius
 				_collect_powerup(sim, powerup, skater)
-	
+
 	# Remove collected power-ups
 	for powerup in powerups:
 		if powerup.collected and powerup_nodes.has(powerup):
@@ -83,10 +83,10 @@ func _spawn_powerup(sim: MatchSim) -> void:
 		randf_range(-SimConfig.HALF_WIDTH + 2.0, SimConfig.HALF_WIDTH - 2.0),
 		randf_range(-SimConfig.HALF_LENGTH + 2.0, SimConfig.HALF_LENGTH - 2.0)
 	)
-	
+
 	var types := ["speed", "shield", "magnet"]
 	var type: String = types[randi() % types.size()]
-	
+
 	var powerup := PowerUp.new()
 	powerup.pos = pos
 	powerup.type = type
@@ -97,7 +97,7 @@ func _spawn_powerup(sim: MatchSim) -> void:
 
 func _collect_powerup(sim: MatchSim, powerup: PowerUp, skater: SkaterState) -> void:
 	powerup.collected = true
-	
+
 	match powerup.type:
 		"speed":
 			skater.boost = min(skater.boost + 50.0, SimConfig.BOOST_MAX)

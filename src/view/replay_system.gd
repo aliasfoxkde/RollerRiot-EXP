@@ -31,14 +31,14 @@ func stop_recording() -> void:
 func record_frame(sim: MatchSim, delta: float) -> void:
 	if not recording:
 		return
-	
+
 	var frame := ReplayFrame.new()
 	frame.tick = sim.tick
 	frame.ball_pos = sim.ball.pos
 	frame.ball_mode = sim.ball.mode
 	frame.score = [sim.state.score[0], sim.state.score[1]]
 	frame.phase = sim.state.phase
-	
+
 	# Record skater positions
 	for skater in sim.skaters:
 		var skater_data := {
@@ -51,9 +51,9 @@ func record_frame(sim: MatchSim, delta: float) -> void:
 			"boosting": skater.boosting
 		}
 		frame.skaters.append(skater_data)
-	
+
 	replay_buffer.append(frame)
-	
+
 	# Trim buffer if too large
 	if replay_buffer.size() > max_buffer_size:
 		replay_buffer.pop_front()
@@ -62,7 +62,7 @@ func record_frame(sim: MatchSim, delta: float) -> void:
 func trigger_replay(type: String) -> void:
 	if replay_buffer.size() < 60:  # Need at least 1 second of footage
 		return
-	
+
 	replay_mode = true
 	replay_pos = 0.0
 	replay_speed = 0.5  # Slow motion for replays
@@ -73,10 +73,10 @@ func trigger_replay(type: String) -> void:
 func update_replay(delta: float) -> void:
 	if not replay_mode:
 		return
-	
+
 	# Advance at replay_speed * 60 frames per second (frames recorded at 60fps)
 	replay_pos += replay_speed * delta * 60.0
-	
+
 	if replay_pos >= float(replay_buffer.size() - 1):
 		replay_mode = false
 		replay_finished.emit()
