@@ -29,6 +29,8 @@ func update(sim: MatchSim, delta: float) -> void:
 	for s: SkaterState in sim.skaters:
 		if s.boosting:
 			_boost_trail(s.pos)
+			if randf() > 0.5:
+				_speed_lines(s.pos)
 
 	if shake_time > 0:
 		shake_time -= delta
