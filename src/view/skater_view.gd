@@ -29,9 +29,17 @@ func _build_figure() -> void:
 	_build_primitive_figure()
 
 
+var anim_player: AnimationPlayer
+var anim_names: Dictionary = {}
+
+
 func _load_model() -> void:
 	var model: Node = load("res://assets/models/skater.glb").instantiate()
 	add_child(model)
+	anim_player = model.get_node_or_null("AnimationPlayer")
+	if anim_player:
+		print("AnimationPlayer found. Animations: ", anim_player.get_animation_list())
+		_map_animations()
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
 	body_mat.next_pass = load("res://src/view/outline.gdshader")
@@ -45,6 +53,45 @@ func _load_model() -> void:
 	wheel_mat.albedo_color = Color("#36D9F2")
 	wheel_mat.next_pass = load("res://src/view/outline.gdshader")
 	_apply_materials(model, body_mat, skin_mat, dark_mat, wheel_mat)
+
+
+func _map_animations() -> void:
+	if not anim_player:
+		return
+	var names := anim_player.get_animation_list()
+	for name in names:
+		var lower := name.to_lower()
+		if "idle" in lower:
+			anim_names["idle"] = name
+		elif "run" in lower or "skate" in lower:
+			anim_names["skate"] = name
+		elif "push" in lower:
+			anim_names["push"] = name
+		elif "stun" in lower or "fall" in lower or "hit" in lower:
+			anim_names["stunned"] = name
+		elif "celebrate" in lower or "win" in lower or "goal" in lower:
+			anim_names["celebrate"] = name
+	print("Mapped animations: ", anim_names)
+
+
+func _play_animation(state: SkaterState) -> void:
+	if not anim_player or anim_names.is_empty():
+		return
+	var target := "idle"
+	if state.stun_time > 0 and "stunned" in anim_names:
+		target = "stunned"
+	elif state.evade_time > 0 and "celebrate" in anim_names:
+		target = "celebrate"
+	elif state.push_cd > 0.3 and "push" in anim_names:
+		target = "push"
+	elif state.vel.length() > 1.0 and "skate" in anim_names:
+		target = "skate"
+	elif "idle" in anim_names:
+		target = "idle"
+	if target in anim_names:
+		var anim_name: String = anim_names[target]
+		if anim_player.current_animation != anim_name:
+			anim_player.play(anim_name)
 
 
 func _apply_materials(node: Node, body_mat: Material, skin_mat: Material, dark_mat: Material, wheel_mat: Material) -> void:
@@ -269,6 +316,10 @@ func _apply_role_silhouette() -> void:
 
 
 func update(state: SkaterState, delta: float) -> void:
+	if anim_player and not anim_names.is_empty():
+		_play_animation(state)
+		return
+
 	var speed := state.vel.length()
 	var stride_freq := speed * 2.0
 	var phase := float(Time.get_ticks_msec()) / 1000.0 * stride_freq
