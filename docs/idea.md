@@ -31,6 +31,14 @@ simulation is deterministic and headless-testable; the view layer draws it.
    `docs/reference/` and fix what diverges. (Some render work has landed since the report;
    the research stage should establish the *current* state before fixing.)
 
+## Track/map requirements
+- **One track must match the rendered artwork** in `docs/reference/` (concept-arena.jpg).
+- **Additional tracks** must be created for various gameplay types: more derby-like arenas,
+  different layouts, obstacles, and visual themes. The game should have multiple maps to
+  choose from, not just one.
+- Each track should have a distinct visual identity while honoring the comic-book
+  roller-derby style.
+
 ## Quality bar — VISUAL FIDELITY IS THE PRIORITY
 - **The game's visual graphics must be a one-to-one replica of the character art in
   `docs/reference/`, honoring the comic-book roller-derby style.** This is the top
