@@ -6,6 +6,7 @@ var hold_ring_team := 0
 
 func _ready() -> void:
 	_build_floor()
+	_build_track_markings()
 	_build_walls()
 	_build_markings()
 	_build_stands()
@@ -15,18 +16,37 @@ func _ready() -> void:
 
 
 func _build_floor() -> void:
-	# Main track surface (dark asphalt)
+	# Main track surface (dark asphalt with texture)
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
+	plane.subdivide_width = 20
+	plane.subdivide_depth = 20
 	floor_mesh.mesh = plane
 	var fm := StandardMaterial3D.new()
 	fm.albedo_color = Color("#1A1A24")
-	fm.metallic = 0.2
-	fm.roughness = 0.8
+	fm.metallic = 0.3
+	fm.roughness = 0.7
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
+
+
+func _create_track_texture() -> ImageTexture:
+	# Create a simple procedural track texture with some variation
+	var img := Image.create(256, 256, false, Image.FORMAT_RGB8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42
 	
+	for y in 256:
+		for x in 256:
+			var noise := rng.randf() * 0.1
+			var base := Color("#1A1A24")
+			img.set_pixel(x, y, base.lightened(noise))
+	
+	return ImageTexture.create_from_image(img)
+
+
+func _build_track_markings() -> void:
 	# Track border (pink neon)
 	var border_mat := StandardMaterial3D.new()
 	border_mat.albedo_color = Color("#FF2E91")
