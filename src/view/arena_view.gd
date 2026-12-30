@@ -325,7 +325,7 @@ func _build_stands() -> void:
 	crowd_mesh.size = Vector3(0.4, 0.6, 0.4)
 	var crowd_mat := StandardMaterial3D.new()
 	crowd_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	crowd_mat.albedo_color = Color("#1A1A28")
+	crowd_mat.albedo_color = Color("#151520")
 	mm.mesh = crowd_mesh
 	crowd.material_override = crowd_mat
 	mm.instance_count = 400
