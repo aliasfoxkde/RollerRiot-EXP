@@ -23,6 +23,40 @@ func _ready() -> void:
 
 
 func _build_figure() -> void:
+	if ResourceLoader.exists("res://assets/models/skater.glb"):
+		_load_model()
+		return
+	_build_primitive_figure()
+
+
+func _load_model() -> void:
+	var model: Node = load("res://assets/models/skater.glb").instantiate()
+	add_child(model)
+	var body_mat := StandardMaterial3D.new()
+	body_mat.albedo_color = team_color
+	body_mat.next_pass = load("res://src/view/outline.gdshader")
+	var skin_mat := StandardMaterial3D.new()
+	skin_mat.albedo_color = Color("#F4D7B0")
+	skin_mat.next_pass = load("res://src/view/outline.gdshader")
+	var dark_mat := StandardMaterial3D.new()
+	dark_mat.albedo_color = Color("#101116")
+	dark_mat.next_pass = load("res://src/view/outline.gdshader")
+	var wheel_mat := StandardMaterial3D.new()
+	wheel_mat.albedo_color = Color("#36D9F2")
+	wheel_mat.next_pass = load("res://src/view/outline.gdshader")
+	_apply_materials(model, body_mat, skin_mat, dark_mat, wheel_mat)
+
+
+func _apply_materials(node: Node, body_mat: Material, skin_mat: Material, dark_mat: Material, wheel_mat: Material) -> void:
+	if node is MeshInstance3D:
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh is BoxMesh or mesh_node.mesh is SphereMesh or mesh_node.mesh is CapsuleMesh:
+			mesh_node.material_override = body_mat
+	for child in node.get_children():
+		_apply_materials(child, body_mat, skin_mat, dark_mat, wheel_mat)
+
+
+func _build_primitive_figure() -> void:
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
 	body_mat.next_pass = load("res://src/view/outline.gdshader")
