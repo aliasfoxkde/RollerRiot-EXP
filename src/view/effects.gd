@@ -144,3 +144,55 @@ func _impact_sparks(pos: Vector2) -> void:
 		), 0.3)
 		tween.parallel().tween_property(mat, "albedo_color:a", 0.0, 0.3)
 		tween.tween_callback(spark.queue_free)
+
+
+func _speed_lines(pos: Vector2) -> void:
+	# Create speed lines radiating from skater when boosting
+	for i in 6:
+		var line := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.05, 0.05, 1.5)
+		line.mesh = box
+		var angle := (i / 6.0) * TAU
+		line.position = Vector3(
+			pos.x + cos(angle) * 1.0,
+			0.8,
+			pos.y + sin(angle) * 1.0
+		)
+		line.rotation_degrees = Vector3(90, rad_to_deg(angle), 0)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#FF6B35")
+		mat.emission_enabled = true
+		mat.emission = Color("#FF6B35")
+		mat.emission_energy_multiplier = 2.0
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a = 0.7
+		line.material_override = mat
+		add_child(line)
+		var tween := create_tween()
+		tween.tween_property(line, "scale", Vector3(0.1, 0.1, 0.1), 0.2)
+		tween.parallel().tween_property(mat, "albedo_color:a", 0.0, 0.2)
+		tween.tween_callback(line.queue_free)
+
+
+func _powerup_glow(pos: Vector2, color: Color) -> void:
+	# Create glowing aura around powerup
+	var glow := MeshInstance3D.new()
+	var sphere := SphereMesh.new()
+	sphere.radius = 0.8
+	sphere.height = 1.6
+	glow.mesh = sphere
+	glow.position = Vector3(pos.x, 1.0, pos.y)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.emission_enabled = true
+	mat.emission = color
+	mat.emission_energy_multiplier = 3.0
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color.a = 0.4
+	glow.material_override = mat
+	add_child(glow)
+	var tween := create_tween()
+	tween.set_loops()
+	tween.tween_property(glow, "scale", Vector3(1.2, 1.2, 1.2), 0.5)
+	tween.tween_property(glow, "scale", Vector3(1.0, 1.0, 1.0), 0.5)

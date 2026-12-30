@@ -65,7 +65,9 @@ func trigger_replay(type: String) -> void:
 	
 	replay_mode = true
 	replay_index = 0
+	replay_speed = 0.5  # Slow motion for replays
 	replay_triggered.emit(type)
+	print("Replay triggered: ", type, " frames: ", replay_buffer.size())
 
 
 func update_replay(delta: float) -> void:
