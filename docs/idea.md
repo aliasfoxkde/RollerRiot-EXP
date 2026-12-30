@@ -43,10 +43,13 @@ simulation is deterministic and headless-testable; the view layer draws it.
 - **The game's visual graphics must be a one-to-one replica of the character art in
   `docs/reference/`, honoring the comic-book roller-derby style.** This is the top
   priority for this build.
-- Visual target: `docs/reference/` (concept-overview.jpg, concept-arena.jpg,
-  concept-characters.jpg, comic_cell_shaded_character_sheet.jpg). The skater models,
-  arena, and overall look must match these references exactly — same proportions,
-  same color treatment, same comic-cell shading style.
+- **Gameplay reference**: `docs/reference/game-play_reference.png` shows the target
+  in-game look — HUD layout, arena style, character rendering, and overall composition.
+  The game should match this reference closely.
+- Visual targets: `docs/reference/` (concept-overview.jpg, concept-arena.jpg,
+  concept-characters.jpg, comic_cell_shaded_character_sheet.jpg, game-play_reference.png).
+  The skater models, arena, HUD, and overall look must match these references exactly —
+  same proportions, same color treatment, same comic-cell shading style.
 - Palette (`docs/05-art-and-audio.md`): riot pink `#FF2E91`, blitz lime `#B7F52B`,
   chalk `#F4F0E8`, ball `#36D9F2`.
 - The game should read as a comic-book roller-derby match, not programmer-art placeholders.
