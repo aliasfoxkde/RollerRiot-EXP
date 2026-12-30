@@ -124,16 +124,16 @@ func _apply_materials(node: Node, body_mat: Material, skin_mat: Material, dark_m
 func _build_primitive_figure() -> void:
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
-	body_mat.next_pass = load("res://src/view/outline.gdshader")
 	var skin_mat := StandardMaterial3D.new()
 	skin_mat.albedo_color = Color("#F4D7B0")
-	skin_mat.next_pass = load("res://src/view/outline.gdshader")
 	var dark_mat := StandardMaterial3D.new()
 	dark_mat.albedo_color = Color("#101116")
-	dark_mat.next_pass = load("res://src/view/outline.gdshader")
 	var wheel_mat := StandardMaterial3D.new()
 	wheel_mat.albedo_color = Color("#36D9F2")
-	wheel_mat.next_pass = load("res://src/view/outline.gdshader")
+	var outline_mat := StandardMaterial3D.new()
+	outline_mat.albedo_color = Color("#101116")
+	outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
+	outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	pelvis = Node3D.new()
 	pelvis.position = Vector3(0, 0.9, 0)
@@ -145,6 +145,11 @@ func _build_primitive_figure() -> void:
 	pelvis_mesh.mesh = pelvis_box
 	pelvis_mesh.material_override = body_mat
 	pelvis.add_child(pelvis_mesh)
+	var pelvis_outline := MeshInstance3D.new()
+	pelvis_outline.mesh = pelvis_box
+	pelvis_outline.material_override = outline_mat
+	pelvis_outline.scale = Vector3(1.08, 1.08, 1.08)
+	pelvis.add_child(pelvis_outline)
 
 	torso = Node3D.new()
 	torso.position = Vector3(0, 0.3, 0)
@@ -156,6 +161,11 @@ func _build_primitive_figure() -> void:
 	torso_mesh.mesh = torso_box
 	torso_mesh.material_override = body_mat
 	torso.add_child(torso_mesh)
+	var torso_outline := MeshInstance3D.new()
+	torso_outline.mesh = torso_box
+	torso_outline.material_override = outline_mat
+	torso_outline.scale = Vector3(1.08, 1.08, 1.08)
+	torso.add_child(torso_outline)
 
 	head = Node3D.new()
 	head.position = Vector3(0, 0.4, 0)
@@ -168,6 +178,11 @@ func _build_primitive_figure() -> void:
 	head_mesh.mesh = head_sphere
 	head_mesh.material_override = skin_mat
 	head.add_child(head_mesh)
+	var head_outline := MeshInstance3D.new()
+	head_outline.mesh = head_sphere
+	head_outline.material_override = outline_mat
+	head_outline.scale = Vector3(1.1, 1.1, 1.1)
+	head.add_child(head_outline)
 
 	helmet = Node3D.new()
 	helmet.position = Vector3(0, 0.1, 0)
@@ -180,6 +195,11 @@ func _build_primitive_figure() -> void:
 	helmet_mesh.mesh = helmet_sphere
 	helmet_mesh.material_override = body_mat
 	helmet.add_child(helmet_mesh)
+	var helmet_outline := MeshInstance3D.new()
+	helmet_outline.mesh = helmet_sphere
+	helmet_outline.material_override = outline_mat
+	helmet_outline.scale = Vector3(1.08, 1.08, 1.08)
+	helmet.add_child(helmet_outline)
 
 	left_upper_leg = Node3D.new()
 	left_upper_leg.position = Vector3(-0.15, -0.15, 0)
@@ -191,6 +211,11 @@ func _build_primitive_figure() -> void:
 	lul_mesh.mesh = lul_box
 	lul_mesh.material_override = dark_mat
 	left_upper_leg.add_child(lul_mesh)
+	var lul_outline := MeshInstance3D.new()
+	lul_outline.mesh = lul_box
+	lul_outline.material_override = outline_mat
+	lul_outline.scale = Vector3(1.1, 1.1, 1.1)
+	left_upper_leg.add_child(lul_outline)
 
 	left_lower_leg = Node3D.new()
 	left_lower_leg.position = Vector3(0, -0.35, 0)
@@ -202,6 +227,11 @@ func _build_primitive_figure() -> void:
 	lll_mesh.mesh = lll_box
 	lll_mesh.material_override = dark_mat
 	left_lower_leg.add_child(lll_mesh)
+	var lll_outline := MeshInstance3D.new()
+	lll_outline.mesh = lll_box
+	lll_outline.material_override = outline_mat
+	lll_outline.scale = Vector3(1.1, 1.1, 1.1)
+	left_lower_leg.add_child(lll_outline)
 
 	left_skate = Node3D.new()
 	left_skate.position = Vector3(0, -0.35, 0)
@@ -234,6 +264,11 @@ func _build_primitive_figure() -> void:
 	rul_mesh.mesh = rul_box
 	rul_mesh.material_override = dark_mat
 	right_upper_leg.add_child(rul_mesh)
+	var rul_outline := MeshInstance3D.new()
+	rul_outline.mesh = rul_box
+	rul_outline.material_override = outline_mat
+	rul_outline.scale = Vector3(1.1, 1.1, 1.1)
+	right_upper_leg.add_child(rul_outline)
 
 	right_lower_leg = Node3D.new()
 	right_lower_leg.position = Vector3(0, -0.35, 0)
@@ -245,6 +280,11 @@ func _build_primitive_figure() -> void:
 	rll_mesh.mesh = rll_box
 	rll_mesh.material_override = dark_mat
 	right_lower_leg.add_child(rll_mesh)
+	var rll_outline := MeshInstance3D.new()
+	rll_outline.mesh = rll_box
+	rll_outline.material_override = outline_mat
+	rll_outline.scale = Vector3(1.1, 1.1, 1.1)
+	right_lower_leg.add_child(rll_outline)
 
 	right_skate = Node3D.new()
 	right_skate.position = Vector3(0, -0.35, 0)
@@ -277,6 +317,11 @@ func _build_primitive_figure() -> void:
 	la_mesh.mesh = la_box
 	la_mesh.material_override = skin_mat
 	left_arm.add_child(la_mesh)
+	var la_outline := MeshInstance3D.new()
+	la_outline.mesh = la_box
+	la_outline.material_override = outline_mat
+	la_outline.scale = Vector3(1.1, 1.1, 1.1)
+	left_arm.add_child(la_outline)
 
 	right_arm = Node3D.new()
 	right_arm.position = Vector3(0.35, 0.2, 0)
@@ -288,6 +333,11 @@ func _build_primitive_figure() -> void:
 	ra_mesh.mesh = ra_box
 	ra_mesh.material_override = skin_mat
 	right_arm.add_child(ra_mesh)
+	var ra_outline := MeshInstance3D.new()
+	ra_outline.mesh = ra_box
+	ra_outline.material_override = outline_mat
+	ra_outline.scale = Vector3(1.1, 1.1, 1.1)
+	right_arm.add_child(ra_outline)
 
 	_apply_role_silhouette()
 

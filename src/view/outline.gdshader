@@ -2,7 +2,7 @@ shader_type spatial;
 render_mode cull_front, unshaded;
 
 void vertex() {
-	VERTEX += NORMAL * 0.025;
+	VERTEX += NORMAL * 0.06;
 }
 
 void fragment() {
