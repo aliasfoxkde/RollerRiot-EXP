@@ -30,3 +30,4 @@ evade={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":32), 
 switch_player={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":4194306), Object(InputEventJoypadButton,"button_index":8,"device":-1)]}
 pause={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":4194305), Object(InputEventJoypadButton,"button_index":6,"device":-1)]}
 restart={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":82), Object(InputEventJoypadButton,"button_index":4,"device":-1)]}
+debug_toggle={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":703), Object(InputEventJoypadButton,"button_index":11,"device":-1)]}

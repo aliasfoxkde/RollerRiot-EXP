@@ -67,18 +67,40 @@ func _ready() -> void:
 
 
 func _layout() -> void:
-	score_label.position = Vector2(620, 10)
-	score_label.size = Vector2(200, 50)
-	clock_label.position = Vector2(620, 60)
-	clock_label.size = Vector2(200, 40)
+	# Top-center score plate with background
+	score_label.position = Vector2(570, 15)
+	score_label.size = Vector2(300, 60)
+	score_label.add_theme_color_override("font_color", Color.WHITE)
+	score_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	score_label.add_theme_constant_override("outline_size", 6)
+	
+	clock_label.position = Vector2(570, 75)
+	clock_label.size = Vector2(300, 40)
+	clock_label.add_theme_color_override("font_color", Color("#B7F52B"))
+	clock_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	clock_label.add_theme_constant_override("outline_size", 4)
+	
+	# Right-side hold bar
 	hold_bar.position = Vector2(1240, 380)
 	hold_bar.size = Vector2(180, 24)
-	banner.position = Vector2(320, 120)
+	
+	# Center banner
+	banner.position = Vector2(320, 140)
 	banner.size = Vector2(800, 80)
+	banner.add_theme_color_override("font_color", Color("#FF2E91"))
+	banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	banner.add_theme_constant_override("outline_size", 8)
+	
+	# Bottom-center boost bar
 	boost_bar.position = Vector2(620, 760)
 	boost_bar.size = Vector2(200, 20)
+	
+	# Bottom-left role label
 	role_label.position = Vector2(20, 760)
 	role_label.size = Vector2(300, 40)
+	role_label.add_theme_color_override("font_color", Color.WHITE)
+	role_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	role_label.add_theme_constant_override("outline_size", 4)
 
 
 func update(sim: MatchSim, human_id: int, paused: bool) -> void:

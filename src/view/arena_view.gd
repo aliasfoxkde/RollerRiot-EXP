@@ -20,16 +20,40 @@ func _build_floor() -> void:
 	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
 	floor_mesh.mesh = plane
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color("#34343C")
+	fm.albedo_color = Color("#2A2A35")
+	fm.metallic = 0.3
+	fm.roughness = 0.7
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
+	
+	# Add neon lane markings
+	var lane_mat := StandardMaterial3D.new()
+	lane_mat.albedo_color = Color("#FF2E91")
+	lane_mat.emission_enabled = true
+	lane_mat.emission = Color("#FF2E91")
+	lane_mat.emission_energy_multiplier = 2.0
+	lane_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	
+	for i in range(-2, 3):
+		var lane := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.1, 0.01, SimConfig.HALF_LENGTH * 2.0 - 2.0)
+		lane.mesh = box
+		lane.position = Vector3(i * 5.0, 0.015, 0)
+		lane.material_override = lane_mat
+		add_child(lane)
 
 
 func _build_walls() -> void:
 	var wall_mat := StandardMaterial3D.new()
-	wall_mat.albedo_color = Color("#101116")
+	wall_mat.albedo_color = Color("#1A1A24")
+	wall_mat.metallic = 0.5
+	wall_mat.roughness = 0.6
 	var stripe_mat := StandardMaterial3D.new()
-	stripe_mat.albedo_color = Color("#F4F0E8")
+	stripe_mat.albedo_color = Color("#FF2E91")
+	stripe_mat.emission_enabled = true
+	stripe_mat.emission = Color("#FF2E91")
+	stripe_mat.emission_energy_multiplier = 2.0
 	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	var hw := SimConfig.HALF_WIDTH
@@ -63,15 +87,32 @@ func _build_walls() -> void:
 	for corner in 4:
 		var cx := hw - cr if corner % 2 == 0 else -hw + cr
 		var cz := hl - cr if corner < 2 else -hl + cr
-		var arc := MeshInstance3D.new()
+		# Corner posts instead of solid cylinders (solid cylinders block the view)
+		var post := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = cr + t
-		cyl.bottom_radius = cr + t
-		cyl.height = wall_h
-		arc.mesh = cyl
-		arc.position = Vector3(cx, wall_h * 0.5, cz)
-		arc.material_override = wall_mat
-		add_child(arc)
+		cyl.top_radius = 0.3
+		cyl.bottom_radius = 0.3
+		cyl.height = wall_h * 1.5
+		post.mesh = cyl
+		post.position = Vector3(cx, wall_h * 0.75, cz)
+		post.material_override = wall_mat
+		add_child(post)
+		
+		# Add neon ring around post
+		var ring := MeshInstance3D.new()
+		var torus := TorusMesh.new()
+		torus.inner_radius = 0.3
+		torus.outer_radius = 0.4
+		ring.mesh = torus
+		ring.position = Vector3(cx, wall_h * 1.2, cz)
+		var ring_mat := StandardMaterial3D.new()
+		ring_mat.albedo_color = Color("#B7F52B")
+		ring_mat.emission_enabled = true
+		ring_mat.emission = Color("#B7F52B")
+		ring_mat.emission_energy_multiplier = 3.0
+		ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ring.material_override = ring_mat
+		add_child(ring)
 
 
 func _build_markings() -> void:
@@ -160,7 +201,9 @@ func _build_markings() -> void:
 
 func _build_stands() -> void:
 	var stand_mat := StandardMaterial3D.new()
-	stand_mat.albedo_color = Color("#2A2A32")
+	stand_mat.albedo_color = Color("#1E1E28")
+	stand_mat.metallic = 0.4
+	stand_mat.roughness = 0.7
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
 	for side in 4:
@@ -194,6 +237,7 @@ func _build_stands() -> void:
 	crowd_mesh.size = Vector3(0.4, 0.6, 0.4)
 	var crowd_mat := StandardMaterial3D.new()
 	crowd_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	crowd_mat.albedo_color = Color("#3A3A48")
 	mm.mesh = crowd_mesh
 	crowd.material_override = crowd_mat
 	mm.instance_count = 400

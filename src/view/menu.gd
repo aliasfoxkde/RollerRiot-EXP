@@ -1,0 +1,110 @@
+extends Control
+
+signal start_game
+signal quit_game
+
+var splash_timer := 0.0
+var in_menu := true
+
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_build_splash()
+	_build_menu()
+
+
+func _build_splash() -> void:
+	var splash := ColorRect.new()
+	splash.name = "Splash"
+	splash.color = Color("#101116")
+	splash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(splash)
+
+	var title := Label.new()
+	title.text = "ROLLER RIOT"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 96)
+	title.modulate = Color("#FF2E91")
+	title.set_anchors_preset(Control.PRESET_FULL_RECT)
+	splash.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "5v5 Roller Derby Arena"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 32)
+	subtitle.modulate = Color("#B7F52B")
+	subtitle.position = Vector2(0, 450)
+	subtitle.size = Vector2(1440, 60)
+	splash.add_child(subtitle)
+
+
+func _build_menu() -> void:
+	var menu := VBoxContainer.new()
+	menu.name = "Menu"
+	menu.set_anchors_preset(Control.PRESET_CENTER)
+	menu.custom_minimum_size = Vector2(400, 300)
+	add_child(menu)
+
+	var start_btn := Button.new()
+	start_btn.text = "START MATCH"
+	start_btn.custom_minimum_size = Vector2(300, 60)
+	start_btn.add_theme_font_size_override("font_size", 28)
+	start_btn.pressed.connect(_on_start)
+	menu.add_child(start_btn)
+
+	var settings_btn := Button.new()
+	settings_btn.text = "SETTINGS"
+	settings_btn.custom_minimum_size = Vector2(300, 60)
+	settings_btn.add_theme_font_size_override("font_size", 28)
+	settings_btn.pressed.connect(_on_settings)
+	menu.add_child(settings_btn)
+
+	var quit_btn := Button.new()
+	quit_btn.text = "QUIT"
+	quit_btn.custom_minimum_size = Vector2(300, 60)
+	quit_btn.add_theme_font_size_override("font_size", 28)
+	quit_btn.pressed.connect(_on_quit)
+	menu.add_child(quit_btn)
+
+
+func _process(delta: float) -> void:
+	if in_menu:
+		splash_timer += delta
+		if splash_timer > 0.5:
+			_show_menu()
+		# Auto-start after 1 second for screenshot tool
+		if splash_timer > 1.0:
+			_on_start()
+
+
+func _show_menu() -> void:
+	var splash := get_node_or_null("Splash")
+	if splash:
+		splash.visible = false
+	var menu := get_node_or_null("Menu")
+	if menu:
+		menu.visible = true
+
+
+func _on_start() -> void:
+	in_menu = false
+	visible = false
+	start_game.emit()
+
+
+func _input(event: InputEvent) -> void:
+	# Auto-start for screenshot tool
+	if event.is_action_pressed("ui_accept") and in_menu:
+		_on_start()
+
+
+func _on_settings() -> void:
+	# TODO: Show settings menu
+	pass
+
+
+func _on_quit() -> void:
+	quit_game.emit()
+	get_tree().quit()

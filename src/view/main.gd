@@ -4,15 +4,26 @@ var sim: MatchSim
 var human_id := 0
 var paused := false
 var seed_value := 1
+var game_started := false
 
 var world_view
 var hud
+var menu
 
 
 func _ready() -> void:
+	# Create menu first
+	menu = load("res://src/view/menu.gd").new()
+	menu.name = "Menu"
+	add_child(menu)
+	menu.start_game.connect(_on_start_game)
+	menu.quit_game.connect(_on_quit_game)
+	
+	# Create game world (hidden until start)
 	sim = MatchSim.new(seed_value)
 	world_view = load("res://src/view/world_view.gd").new()
 	world_view.name = "WorldView"
+	world_view.visible = false
 	add_child(world_view)
 	var cam_script: Script = load("res://src/view/chase_camera.gd")
 	var cam := Camera3D.new()
@@ -21,6 +32,7 @@ func _ready() -> void:
 	add_child(cam)
 	hud = load("res://src/view/hud.gd").new()
 	hud.name = "HUD"
+	hud.visible = false
 	add_child(hud)
 	var effects: Node3D = load("res://src/view/effects.gd").new()
 	effects.name = "Effects"
@@ -35,6 +47,19 @@ func _ready() -> void:
 	minimap.name = "Minimap"
 	minimap.position = Vector2(1440 - 170, 810 - 270)
 	hud.add_child(minimap)
+	var debug_overlay: CanvasLayer = load("res://src/view/debug_overlay.gd").new()
+	debug_overlay.name = "DebugOverlay"
+	add_child(debug_overlay)
+
+
+func _on_start_game() -> void:
+	game_started = true
+	world_view.visible = true
+	hud.visible = true
+
+
+func _on_quit_game() -> void:
+	get_tree().quit()
 
 
 func _physics_process(delta: float) -> void:
