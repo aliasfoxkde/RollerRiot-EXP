@@ -174,7 +174,7 @@ func _build_markings() -> void:
 	line_mat.albedo_color = Color("#F4F0E8")
 	line_mat.emission_enabled = true
 	line_mat.emission = Color("#F4F0E8")
-	line_mat.emission_energy_multiplier = 1.5
+	line_mat.emission_energy_multiplier = 2.0
 	line_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	# Centre line (white)
@@ -201,7 +201,7 @@ func _build_markings() -> void:
 	pivot_mat.albedo_color = Color("#FF2E91")
 	pivot_mat.emission_enabled = true
 	pivot_mat.emission = Color("#FF2E91")
-	pivot_mat.emission_energy_multiplier = 2.0
+	pivot_mat.emission_energy_multiplier = 3.0
 	pivot_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
 	for i in range(-3, 4):
