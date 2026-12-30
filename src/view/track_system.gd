@@ -18,11 +18,13 @@ func _initialize_tracks() -> void:
 	classic.name = "Classic Oval"
 	classic.difficulty = 1
 	classic.description = "Standard oval track. Great for beginners."
-	classic.floor_color = Color("#2A2A35")
+	classic.floor_color = Color("#1A1A24")
 	classic.accent_color = Color("#FF2E91")
+	classic.lane_color = Color("#B7F52B")
 	classic.has_obstacles = false
 	classic.has_powerups = true
 	classic.powerup_density = 0.5
+	classic.crowd_density = 0.6
 	available_tracks.append(classic)
 	
 	# Track 2: Neon Circuit (Medium)
@@ -30,11 +32,13 @@ func _initialize_tracks() -> void:
 	neon.name = "Neon Circuit"
 	neon.difficulty = 2
 	neon.description = "Fast track with tight corners and obstacles."
-	neon.floor_color = Color("#1A1A2E")
+	neon.floor_color = Color("#0F0F18")
 	neon.accent_color = Color("#B7F52B")
+	neon.lane_color = Color("#FF2E91")
 	neon.has_obstacles = true
 	neon.has_powerups = true
 	neon.powerup_density = 0.7
+	neon.crowd_density = 0.8
 	available_tracks.append(neon)
 	
 	# Track 3: Inferno Ring (Hard)
@@ -42,12 +46,28 @@ func _initialize_tracks() -> void:
 	inferno.name = "Inferno Ring"
 	inferno.difficulty = 3
 	inferno.description = "Dangerous track with hazards and moving obstacles."
-	inferno.floor_color = Color("#2E1A1A")
+	inferno.floor_color = Color("#1A0F0F")
 	inferno.accent_color = Color("#FF6B35")
+	inferno.lane_color = Color("#FFD700")
 	inferno.has_obstacles = true
 	inferno.has_powerups = true
 	inferno.powerup_density = 0.9
+	inferno.crowd_density = 1.0
 	available_tracks.append(inferno)
+	
+	# Track 4: Thunder Dome (Expert)
+	var thunder := TrackDesign.new()
+	thunder.name = "Thunder Dome"
+	thunder.difficulty = 4
+	thunder.description = "Extreme track with dynamic weather and lightning."
+	thunder.floor_color = Color("#0A0A14")
+	thunder.accent_color = Color("#36D9F2")
+	thunder.lane_color = Color("#FF2E91")
+	thunder.has_obstacles = true
+	thunder.has_powerups = true
+	thunder.powerup_density = 1.0
+	thunder.crowd_density = 1.0
+	available_tracks.append(thunder)
 	
 	current_track = available_tracks[0]
 
@@ -65,10 +85,12 @@ func set_track(track: TrackDesign) -> void:
 
 class TrackDesign:
 	var name: String
-	var difficulty: int  # 1=easy, 2=medium, 3=hard
+	var difficulty: int  # 1=easy, 2=medium, 3=hard, 4=expert
 	var description: String
 	var floor_color: Color
 	var accent_color: Color
+	var lane_color: Color
 	var has_obstacles: bool
 	var has_powerups: bool
 	var powerup_density: float
+	var crowd_density: float
