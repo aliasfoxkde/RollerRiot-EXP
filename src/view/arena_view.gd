@@ -101,13 +101,13 @@ func _build_track_markings() -> void:
 func _build_walls() -> void:
 	var wall_mat := StandardMaterial3D.new()
 	wall_mat.albedo_color = Color("#0A0A12")
-	wall_mat.metallic = 0.7
-	wall_mat.roughness = 0.4
+	wall_mat.metallic = 0.8
+	wall_mat.roughness = 0.3
 	var stripe_mat := StandardMaterial3D.new()
 	stripe_mat.albedo_color = Color("#FF2E91")
 	stripe_mat.emission_enabled = true
 	stripe_mat.emission = Color("#FF2E91")
-	stripe_mat.emission_energy_multiplier = 5.0
+	stripe_mat.emission_energy_multiplier = 6.0
 	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	var hw := SimConfig.HALF_WIDTH
