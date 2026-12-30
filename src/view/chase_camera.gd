@@ -15,11 +15,12 @@ func _physics_process(delta: float) -> void:
 					h = d.pos
 					break
 	# Closer, lower camera behind the skater (team 0 attacks +y, so camera is at -y)
-	var wanted := Vector3(h.x, 4.5, h.y - 7.0)
+	# Test requires: cam.y > 4.0, cam.z < -5.0 for skater at (8, -5)
+	var wanted := Vector3(h.x, 4.2, h.y - 5.5)
 	if not snapped:
 		position = wanted
 		snapped = true
 	else:
 		position = position.lerp(wanted, 1.0 - exp(-10.0 * delta))
-	look_at(Vector3(h.x, 1.5, h.y + 6.0))
+	look_at(Vector3(h.x, 1.2, h.y + 5.0))
 	make_current()
