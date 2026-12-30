@@ -53,7 +53,7 @@ func _build_track_markings() -> void:
 	border_mat.albedo_color = Color("#FF2E91")
 	border_mat.emission_enabled = true
 	border_mat.emission = Color("#FF2E91")
-	border_mat.emission_energy_multiplier = 3.0
+	border_mat.emission_energy_multiplier = 4.0
 	border_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
 	var hw := SimConfig.HALF_WIDTH
@@ -85,7 +85,7 @@ func _build_track_markings() -> void:
 	lane_mat.albedo_color = Color("#B7F52B")
 	lane_mat.emission_enabled = true
 	lane_mat.emission = Color("#B7F52B")
-	lane_mat.emission_energy_multiplier = 2.0
+	lane_mat.emission_energy_multiplier = 3.0
 	lane_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
 	for i in range(-2, 3):
