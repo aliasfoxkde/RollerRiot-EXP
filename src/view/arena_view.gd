@@ -100,14 +100,14 @@ func _build_track_markings() -> void:
 
 func _build_walls() -> void:
 	var wall_mat := StandardMaterial3D.new()
-	wall_mat.albedo_color = Color("#0F0F18")
-	wall_mat.metallic = 0.6
-	wall_mat.roughness = 0.5
+	wall_mat.albedo_color = Color("#0A0A12")
+	wall_mat.metallic = 0.7
+	wall_mat.roughness = 0.4
 	var stripe_mat := StandardMaterial3D.new()
 	stripe_mat.albedo_color = Color("#FF2E91")
 	stripe_mat.emission_enabled = true
 	stripe_mat.emission = Color("#FF2E91")
-	stripe_mat.emission_energy_multiplier = 4.0
+	stripe_mat.emission_energy_multiplier = 5.0
 	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	var hw := SimConfig.HALF_WIDTH
@@ -144,26 +144,26 @@ func _build_walls() -> void:
 		# Corner posts instead of solid cylinders (solid cylinders block the view)
 		var post := MeshInstance3D.new()
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.3
-		cyl.bottom_radius = 0.3
-		cyl.height = wall_h * 1.5
+		cyl.top_radius = 0.35
+		cyl.bottom_radius = 0.45
+		cyl.height = wall_h * 1.8
 		post.mesh = cyl
-		post.position = Vector3(cx, wall_h * 0.75, cz)
+		post.position = Vector3(cx, wall_h * 0.9, cz)
 		post.material_override = wall_mat
 		add_child(post)
 		
 		# Add neon ring around post
 		var ring := MeshInstance3D.new()
 		var torus := TorusMesh.new()
-		torus.inner_radius = 0.3
-		torus.outer_radius = 0.4
+		torus.inner_radius = 0.35
+		torus.outer_radius = 0.5
 		ring.mesh = torus
-		ring.position = Vector3(cx, wall_h * 1.2, cz)
+		ring.position = Vector3(cx, wall_h * 1.5, cz)
 		var ring_mat := StandardMaterial3D.new()
 		ring_mat.albedo_color = Color("#B7F52B")
 		ring_mat.emission_enabled = true
 		ring_mat.emission = Color("#B7F52B")
-		ring_mat.emission_energy_multiplier = 3.0
+		ring_mat.emission_energy_multiplier = 4.0
 		ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ring.material_override = ring_mat
 		add_child(ring)
