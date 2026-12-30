@@ -31,12 +31,19 @@ simulation is deterministic and headless-testable; the view layer draws it.
    `docs/reference/` and fix what diverges. (Some render work has landed since the report;
    the research stage should establish the *current* state before fixing.)
 
-## Quality bar
+## Quality bar — VISUAL FIDELITY IS THE PRIORITY
+- **The game's visual graphics must be a one-to-one replica of the character art in
+  `docs/reference/`, honoring the comic-book roller-derby style.** This is the top
+  priority for this build.
 - Visual target: `docs/reference/` (concept-overview.jpg, concept-arena.jpg,
-  concept-characters.jpg, comic_cell_shaded_character_sheet.jpg).
+  concept-characters.jpg, comic_cell_shaded_character_sheet.jpg). The skater models,
+  arena, and overall look must match these references exactly — same proportions,
+  same color treatment, same comic-cell shading style.
 - Palette (`docs/05-art-and-audio.md`): riot pink `#FF2E91`, blitz lime `#B7F52B`,
   chalk `#F4F0E8`, ball `#36D9F2`.
 - The game should read as a comic-book roller-derby match, not programmer-art placeholders.
+- **Acceptance**: a human/vision model comparing screenshots to `docs/reference/` must
+  confirm the game looks like the concept art, not just "close enough".
 
 ## Hard constraints
 - Godot 4.7.2, GDScript. **Never** edit `tests/`, `tools/`, `tasks/`, or
@@ -49,15 +56,18 @@ simulation is deterministic and headless-testable; the view layer draws it.
 - CC0 art only, recorded in `assets/LICENSES.md`.
 
 ## Definition of done
+- **Visual fidelity (TOP PRIORITY)**: the game's graphics are a one-to-one replica of the
+  character art in `docs/reference/`, honoring the comic-book roller-derby style. Skater
+  models, arena, and overall look match the references exactly.
 - The menu is centred and usable: every button clickable, correct labels, centred layout.
 - The splash fully covers the screen with the dark background; the menu is hidden until the
   splash fades out.
-- The in-game render matches the concept-art direction (arena, skaters, palette).
 - 61/61 tests pass; `gdlint src/` passes.
 - Screenshots are captured (`xvfb-run -a godot --path . --resolution 1440x810
   res://tools/shot.tscn` writes `shots/shot_*.png`) and **visually checked against
   `docs/reference/` by a human/vision model** — a passing test suite does not prove the
-  game looks right.
+  game looks right. The visual check must confirm the game looks like the concept art,
+  not just "close enough".
 
 ## Notes for the build
 - Express visual acceptance criteria as **testable node properties** (positions, sizes,
