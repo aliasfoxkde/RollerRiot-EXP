@@ -101,7 +101,15 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_settings() -> void:
-	# TODO: Show settings menu
+	var settings_menu = load("res://src/view/settings_menu.gd").new()
+	settings_menu.name = "SettingsMenu"
+	add_child(settings_menu)
+	visible = false
+	settings_menu.settings_changed.connect(_on_settings_changed)
+
+
+func _on_settings_changed() -> void:
+	# Save settings when changed
 	pass
 
 
