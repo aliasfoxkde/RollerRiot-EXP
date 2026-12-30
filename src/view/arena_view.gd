@@ -383,21 +383,44 @@ func _build_signs() -> void:
 
 func _build_skyline() -> void:
 	var skyline_mat := StandardMaterial3D.new()
-	skyline_mat.albedo_color = Color("#4A5568")
+	skyline_mat.albedo_color = Color("#2A3548")
+	skyline_mat.metallic = 0.3
+	skyline_mat.roughness = 0.8
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i in 20:
+	for i in 30:
 		var building := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		var w := rng.randf_range(3.0, 8.0)
-		var h := rng.randf_range(5.0, 20.0)
+		var w := rng.randf_range(4.0, 10.0)
+		var h := rng.randf_range(8.0, 25.0)
 		box.size = Vector3(w, h, w)
 		building.mesh = box
 		var angle := rng.randf_range(0.0, TAU)
-		var dist := rng.randf_range(60.0, 100.0)
+		var dist := rng.randf_range(70.0, 120.0)
 		building.position = Vector3(cos(angle) * dist, h * 0.5, sin(angle) * dist)
 		building.material_override = skyline_mat
 		add_child(building)
+		
+		# Add some lit windows
+		if rng.randf() > 0.5:
+			var window_mat := StandardMaterial3D.new()
+			window_mat.albedo_color = Color("#FFF8E0")
+			window_mat.emission_enabled = true
+			window_mat.emission = Color("#FFF8E0")
+			window_mat.emission_energy_multiplier = 2.0
+			window_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			
+			var window := MeshInstance3D.new()
+			var wbox := BoxMesh.new()
+			wbox.size = Vector3(w * 0.3, h * 0.1, 0.1)
+			window.mesh = wbox
+			window.position = Vector3(
+				cos(angle) * dist + rng.randf_range(-w*0.3, w*0.3),
+				h * rng.randf_range(0.3, 0.7),
+				sin(angle) * dist + rng.randf_range(-w*0.3, w*0.3)
+			)
+			window.material_override = window_mat
+			add_child(window)
 
 
 func update_hold(hold: float, team: int) -> void:
