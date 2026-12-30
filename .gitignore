@@ -4,3 +4,4 @@ shots/
 tests/*.uid
 tools/*.uid
 __pycache__/
+build/
