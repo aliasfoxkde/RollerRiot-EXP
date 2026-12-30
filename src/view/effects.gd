@@ -15,6 +15,10 @@ func update(sim: MatchSim, delta: float) -> void:
 		match event.type:
 			"push":
 				_burst(sim.skaters[event.id].pos)
+				_impact_sparks(sim.skaters[event.id].pos)
+				if not reduce_motion:
+					shake_time = 0.15
+					shake_intensity = 0.3
 			"pickup":
 				_ring(sim.skaters[event.id].pos)
 			"goal":
@@ -101,6 +105,9 @@ func _boost_trail(pos: Vector2) -> void:
 	trail.position = Vector3(pos.x, 0.5, pos.y)
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color("#FF6B35")
+	mat.emission_enabled = true
+	mat.emission = Color("#FF6B35")
+	mat.emission_energy_multiplier = 2.0
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.albedo_color.a = 0.6
 	trail.material_override = mat
@@ -109,3 +116,31 @@ func _boost_trail(pos: Vector2) -> void:
 	tween.tween_property(trail, "scale", Vector3(0.1, 0.1, 0.1), 0.3)
 	tween.parallel().tween_property(mat, "albedo_color:a", 0.0, 0.3)
 	tween.tween_callback(trail.queue_free)
+
+
+func _impact_sparks(pos: Vector2) -> void:
+	for i in 8:
+		var spark := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.05, 0.05, 0.05)
+		spark.mesh = box
+		spark.position = Vector3(pos.x, 1.0, pos.y)
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#FFD700")
+		mat.emission_enabled = true
+		mat.emission = Color("#FFD700")
+		mat.emission_energy_multiplier = 3.0
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color.a = 0.9
+		spark.material_override = mat
+		add_child(spark)
+		var angle := randf() * TAU
+		var speed := randf_range(3.0, 6.0)
+		var tween := create_tween()
+		tween.tween_property(spark, "position", Vector3(
+			pos.x + cos(angle) * speed,
+			1.0 + randf_range(0, 2),
+			pos.y + sin(angle) * speed
+		), 0.3)
+		tween.parallel().tween_property(mat, "albedo_color:a", 0.0, 0.3)
+		tween.tween_callback(spark.queue_free)
