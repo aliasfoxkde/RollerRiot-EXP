@@ -59,18 +59,27 @@ func _map_animations() -> void:
 	if not anim_player:
 		return
 	var names := anim_player.get_animation_list()
-	for name in names:
-		var lower := name.to_lower()
-		if "idle" in lower:
-			anim_names["idle"] = name
-		elif "run" in lower or "skate" in lower:
-			anim_names["skate"] = name
-		elif "push" in lower:
-			anim_names["push"] = name
-		elif "stun" in lower or "fall" in lower or "hit" in lower:
-			anim_names["stunned"] = name
-		elif "celebrate" in lower or "win" in lower or "goal" in lower:
-			anim_names["celebrate"] = name
+	# Map to best available animations for roller derby
+	if "Idle" in names:
+		anim_names["idle"] = "Idle"
+	if "Run" in names:
+		anim_names["skate"] = "Run"
+	elif "Walk" in names:
+		anim_names["skate"] = "Walk"
+	if "Punch" in names:
+		anim_names["push"] = "Punch"
+	elif "SwordSlash" in names:
+		anim_names["push"] = "SwordSlash"
+	if "Death" in names:
+		anim_names["stunned"] = "Death"
+	elif "Defeat" in names:
+		anim_names["stunned"] = "Defeat"
+	elif "RecieveHit" in names:
+		anim_names["stunned"] = "RecieveHit"
+	if "Victory" in names:
+		anim_names["celebrate"] = "Victory"
+	elif "Jump" in names:
+		anim_names["celebrate"] = "Jump"
 	print("Mapped animations: ", anim_names)
 
 
@@ -97,7 +106,13 @@ func _play_animation(state: SkaterState) -> void:
 func _apply_materials(node: Node, body_mat: Material, skin_mat: Material, dark_mat: Material, wheel_mat: Material) -> void:
 	if node is MeshInstance3D:
 		var mesh_node := node as MeshInstance3D
-		if mesh_node.mesh is BoxMesh or mesh_node.mesh is SphereMesh or mesh_node.mesh is CapsuleMesh:
+		# Tint existing materials with team color
+		if mesh_node.material_override:
+			var mat := mesh_node.material_override as StandardMaterial3D
+			if mat:
+				mat.albedo_color = mat.albedo_color.lerp(team_color, 0.3)
+		elif mesh_node.mesh:
+			# Apply body material to untextured meshes
 			mesh_node.material_override = body_mat
 	for child in node.get_children():
 		_apply_materials(child, body_mat, skin_mat, dark_mat, wheel_mat)
