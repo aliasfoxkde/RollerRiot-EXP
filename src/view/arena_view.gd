@@ -79,14 +79,14 @@ func _build_floor() -> void:
 
 func _build_walls() -> void:
 	var wall_mat := StandardMaterial3D.new()
-	wall_mat.albedo_color = Color("#1A1A24")
-	wall_mat.metallic = 0.5
-	wall_mat.roughness = 0.6
+	wall_mat.albedo_color = Color("#0F0F18")
+	wall_mat.metallic = 0.6
+	wall_mat.roughness = 0.5
 	var stripe_mat := StandardMaterial3D.new()
 	stripe_mat.albedo_color = Color("#FF2E91")
 	stripe_mat.emission_enabled = true
 	stripe_mat.emission = Color("#FF2E91")
-	stripe_mat.emission_energy_multiplier = 2.0
+	stripe_mat.emission_energy_multiplier = 4.0
 	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
 	var hw := SimConfig.HALF_WIDTH
@@ -256,9 +256,9 @@ func _build_markings() -> void:
 
 func _build_stands() -> void:
 	var stand_mat := StandardMaterial3D.new()
-	stand_mat.albedo_color = Color("#1E1E28")
-	stand_mat.metallic = 0.4
-	stand_mat.roughness = 0.7
+	stand_mat.albedo_color = Color("#15151F")
+	stand_mat.metallic = 0.5
+	stand_mat.roughness = 0.6
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
 	for side in 4:
@@ -292,7 +292,7 @@ func _build_stands() -> void:
 	crowd_mesh.size = Vector3(0.4, 0.6, 0.4)
 	var crowd_mat := StandardMaterial3D.new()
 	crowd_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	crowd_mat.albedo_color = Color("#3A3A48")
+	crowd_mat.albedo_color = Color("#2A2A38")
 	mm.mesh = crowd_mesh
 	crowd.material_override = crowd_mat
 	mm.instance_count = 400
