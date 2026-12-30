@@ -44,7 +44,7 @@ func _build_menu() -> void:
 	var menu := VBoxContainer.new()
 	menu.name = "Menu"
 	menu.set_anchors_preset(Control.PRESET_CENTER)
-	menu.custom_minimum_size = Vector2(400, 300)
+	menu.custom_minimum_size = Vector2(400, 400)
 	add_child(menu)
 
 	var start_btn := Button.new()
@@ -53,6 +53,13 @@ func _build_menu() -> void:
 	start_btn.add_theme_font_size_override("font_size", 28)
 	start_btn.pressed.connect(_on_start)
 	menu.add_child(start_btn)
+
+	var track_btn := Button.new()
+	track_btn.text = "SELECT TRACK"
+	track_btn.custom_minimum_size = Vector2(300, 60)
+	track_btn.add_theme_font_size_override("font_size", 28)
+	track_btn.pressed.connect(_on_track_select)
+	menu.add_child(track_btn)
 
 	var settings_btn := Button.new()
 	settings_btn.text = "SETTINGS"
@@ -110,6 +117,20 @@ func _on_settings() -> void:
 
 func _on_settings_changed() -> void:
 	# Save settings when changed
+	pass
+
+
+func _on_track_select() -> void:
+	var track_menu = load("res://src/view/track_menu.gd").new()
+	track_menu.name = "TrackMenu"
+	add_child(track_menu)
+	visible = false
+	track_menu.track_selected.connect(_on_track_selected)
+
+
+func _on_track_selected(track_name: String) -> void:
+	# Store selected track for game to use
+	# TODO: Pass track to game
 	pass
 
 

@@ -15,31 +15,64 @@ func _ready() -> void:
 
 
 func _build_floor() -> void:
+	# Main track surface (dark asphalt)
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
 	floor_mesh.mesh = plane
 	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color("#2A2A35")
-	fm.metallic = 0.3
-	fm.roughness = 0.7
+	fm.albedo_color = Color("#1A1A24")
+	fm.metallic = 0.2
+	fm.roughness = 0.8
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
 	
-	# Add neon lane markings
+	# Track border (pink neon)
+	var border_mat := StandardMaterial3D.new()
+	border_mat.albedo_color = Color("#FF2E91")
+	border_mat.emission_enabled = true
+	border_mat.emission = Color("#FF2E91")
+	border_mat.emission_energy_multiplier = 3.0
+	border_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	
+	var hw := SimConfig.HALF_WIDTH
+	var hl := SimConfig.HALF_LENGTH
+	
+	# Outer border lines
+	for side in 4:
+		var border := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		match side:
+			0:
+				box.size = Vector3(hw * 2.0, 0.02, 0.3)
+				border.position = Vector3(0, 0.02, hl)
+			1:
+				box.size = Vector3(hw * 2.0, 0.02, 0.3)
+				border.position = Vector3(0, 0.02, -hl)
+			2:
+				box.size = Vector3(0.3, 0.02, hl * 2.0)
+				border.position = Vector3(hw, 0.02, 0)
+			3:
+				box.size = Vector3(0.3, 0.02, hl * 2.0)
+				border.position = Vector3(-hw, 0.02, 0)
+		border.mesh = box
+		border.material_override = border_mat
+		add_child(border)
+	
+	# Lane markings (lime green)
 	var lane_mat := StandardMaterial3D.new()
-	lane_mat.albedo_color = Color("#FF2E91")
+	lane_mat.albedo_color = Color("#B7F52B")
 	lane_mat.emission_enabled = true
-	lane_mat.emission = Color("#FF2E91")
+	lane_mat.emission = Color("#B7F52B")
 	lane_mat.emission_energy_multiplier = 2.0
 	lane_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	
 	for i in range(-2, 3):
 		var lane := MeshInstance3D.new()
 		var box := BoxMesh.new()
-		box.size = Vector3(0.1, 0.01, SimConfig.HALF_LENGTH * 2.0 - 2.0)
+		box.size = Vector3(0.15, 0.015, SimConfig.HALF_LENGTH * 2.0 - 4.0)
 		lane.mesh = box
-		lane.position = Vector3(i * 5.0, 0.015, 0)
+		lane.position = Vector3(i * 5.0, 0.018, 0)
 		lane.material_override = lane_mat
 		add_child(lane)
 
@@ -118,24 +151,46 @@ func _build_walls() -> void:
 func _build_markings() -> void:
 	var line_mat := StandardMaterial3D.new()
 	line_mat.albedo_color = Color("#F4F0E8")
+	line_mat.emission_enabled = true
+	line_mat.emission = Color("#F4F0E8")
+	line_mat.emission_energy_multiplier = 1.5
 	line_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
+	# Centre line (white)
 	var centre_line := MeshInstance3D.new()
 	var box := BoxMesh.new()
-	box.size = Vector3(0.15, 0.005, SimConfig.HALF_LENGTH * 2.0)
+	box.size = Vector3(0.2, 0.008, SimConfig.HALF_LENGTH * 2.0)
 	centre_line.mesh = box
-	centre_line.position = Vector3(0, 0.012, 0)
+	centre_line.position = Vector3(0, 0.015, 0)
 	centre_line.material_override = line_mat
 	add_child(centre_line)
 
+	# Centre circle (white ring)
 	var circle := MeshInstance3D.new()
 	var torus := TorusMesh.new()
 	torus.inner_radius = 2.85
-	torus.outer_radius = 3.0
+	torus.outer_radius = 3.1
 	circle.mesh = torus
-	circle.position = Vector3(0, 0.012, 0)
+	circle.position = Vector3(0, 0.015, 0)
 	circle.material_override = line_mat
 	add_child(circle)
+	
+	# Pivot line markers (small dashes across centre line)
+	var pivot_mat := StandardMaterial3D.new()
+	pivot_mat.albedo_color = Color("#FF2E91")
+	pivot_mat.emission_enabled = true
+	pivot_mat.emission = Color("#FF2E91")
+	pivot_mat.emission_energy_multiplier = 2.0
+	pivot_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	
+	for i in range(-3, 4):
+		var pivot_mark := MeshInstance3D.new()
+		var pbox := BoxMesh.new()
+		pbox.size = Vector3(1.5, 0.006, 0.1)
+		pivot_mark.mesh = pbox
+		pivot_mark.position = Vector3(0, 0.016, i * 6.0)
+		pivot_mark.material_override = pivot_mat
+		add_child(pivot_mark)
 
 	for team in 2:
 		var zone_col := Color("#FF2E91") if team == 0 else Color("#B7F52B")
