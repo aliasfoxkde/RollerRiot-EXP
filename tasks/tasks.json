@@ -1,0 +1,485 @@
+[
+ {
+  "id": "P0-01",
+  "title": "Empty main scene boots",
+  "kind": "auto",
+  "tests": [
+   "test_boot"
+  ],
+  "files": [
+   "src/view/main.tscn",
+   "src/view/main.gd"
+  ],
+  "path": "tasks/phase-0-setup/P0-01-boot.md"
+ },
+ {
+  "id": "P1-01",
+  "title": "Skater state and player command",
+  "kind": "auto",
+  "tests": [
+   "test_state"
+  ],
+  "files": [
+   "src/sim/skater_state.gd",
+   "src/sim/player_command.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-01-state.md"
+ },
+ {
+  "id": "P1-02",
+  "title": "Arena geometry",
+  "kind": "auto",
+  "tests": [
+   "test_arena"
+  ],
+  "files": [
+   "src/sim/arena.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-02-arena.md"
+ },
+ {
+  "id": "P1-03",
+  "title": "Accelerate, coast and brake",
+  "kind": "auto",
+  "tests": [
+   "test_move_basic"
+  ],
+  "files": [
+   "src/sim/movement.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-03-drive.md"
+ },
+ {
+  "id": "P1-04",
+  "title": "Carving and stun",
+  "kind": "auto",
+  "tests": [
+   "test_move_carve"
+  ],
+  "files": [
+   "src/sim/movement.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-04-carve.md"
+ },
+ {
+  "id": "P1-05",
+  "title": "Boost",
+  "kind": "auto",
+  "tests": [
+   "test_move_boost"
+  ],
+  "files": [
+   "src/sim/movement.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-05-boost.md"
+ },
+ {
+  "id": "P1-06",
+  "title": "Skaters cannot overlap",
+  "kind": "auto",
+  "tests": [
+   "test_collision"
+  ],
+  "files": [
+   "src/sim/collision.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-06-collision.md"
+ },
+ {
+  "id": "P1-07",
+  "title": "Match simulation skeleton",
+  "kind": "auto",
+  "tests": [
+   "test_sim"
+  ],
+  "files": [
+   "src/sim/ball_state.gd",
+   "src/sim/match_state.gd",
+   "src/sim/match_sim.gd",
+   "src/ai/team_ai.gd"
+  ],
+  "path": "tasks/phase-1-movement/P1-07-sim.md"
+ },
+ {
+  "id": "P2-01",
+  "title": "Pickup and carry",
+  "kind": "auto",
+  "tests": [
+   "test_ball"
+  ],
+  "files": [
+   "src/sim/ball.gd",
+   "src/sim/match_sim.gd"
+  ],
+  "path": "tasks/phase-2-ball-match/P2-01-ball.md"
+ },
+ {
+  "id": "P2-02",
+  "title": "Passing and interception",
+  "kind": "auto",
+  "tests": [
+   "test_pass"
+  ],
+  "files": [
+   "src/sim/ball.gd",
+   "src/sim/match_sim.gd"
+  ],
+  "path": "tasks/phase-2-ball-match/P2-02-pass.md"
+ },
+ {
+  "id": "P2-03",
+  "title": "Push, guard and evade",
+  "kind": "auto",
+  "tests": [
+   "test_contact"
+  ],
+  "files": [
+   "src/sim/contact.gd",
+   "src/sim/ball.gd",
+   "src/sim/match_sim.gd"
+  ],
+  "path": "tasks/phase-2-ball-match/P2-03-push.md"
+ },
+ {
+  "id": "P2-04",
+  "title": "Zone hold and goal",
+  "kind": "auto",
+  "tests": [
+   "test_scoring"
+  ],
+  "files": [
+   "src/sim/scoring.gd",
+   "src/sim/match_sim.gd"
+  ],
+  "path": "tasks/phase-2-ball-match/P2-04-hold.md"
+ },
+ {
+  "id": "P2-05",
+  "title": "Clock, overtime and match end",
+  "kind": "auto",
+  "tests": [
+   "test_match"
+  ],
+  "files": [
+   "src/sim/match_sim.gd"
+  ],
+  "path": "tasks/phase-2-ball-match/P2-05-clock.md"
+ },
+ {
+  "id": "P3-01",
+  "title": "Helpers and loose-ball behaviour",
+  "kind": "auto",
+  "tests": [
+   "test_ai_free"
+  ],
+  "files": [
+   "src/ai/team_ai.gd"
+  ],
+  "path": "tasks/phase-3-ai/P3-01-free-ball.md"
+ },
+ {
+  "id": "P3-02",
+  "title": "Ball carrier",
+  "kind": "auto",
+  "tests": [
+   "test_ai_carrier"
+  ],
+  "files": [
+   "src/ai/team_ai.gd"
+  ],
+  "path": "tasks/phase-3-ai/P3-02-carrier.md"
+ },
+ {
+  "id": "P3-03",
+  "title": "Support and defence",
+  "kind": "auto",
+  "tests": [
+   "test_ai_team"
+  ],
+  "files": [
+   "src/ai/team_ai.gd"
+  ],
+  "path": "tasks/phase-3-ai/P3-03-team-play.md"
+ },
+ {
+  "id": "P3-04",
+  "title": "Full AI match gate",
+  "kind": "auto",
+  "tests": [
+   "test_full_match"
+  ],
+  "files": [
+   "src/ai/team_ai.gd"
+  ],
+  "path": "tasks/phase-3-ai/P3-04-gate.md"
+ },
+ {
+  "id": "P4-01",
+  "title": "Input mapping",
+  "kind": "auto",
+  "tests": [
+   "test_input_map"
+  ],
+  "files": [
+   "src/view/player_input.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-01-input.md"
+ },
+ {
+  "id": "P4-02",
+  "title": "Run the sim from the main scene",
+  "kind": "auto",
+  "tests": [
+   "test_input_sim"
+  ],
+  "files": [
+   "src/view/main.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-02-loop.md"
+ },
+ {
+  "id": "P4-03",
+  "title": "Skater and ball nodes",
+  "kind": "auto",
+  "tests": [
+   "test_view_nodes"
+  ],
+  "files": [
+   "src/view/main.gd",
+   "src/view/world_view.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-03-nodes.md"
+ },
+ {
+  "id": "P4-04",
+  "title": "Chase camera",
+  "kind": "auto",
+  "tests": [
+   "test_view_camera"
+  ],
+  "files": [
+   "src/view/main.gd",
+   "src/view/chase_camera.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-04-camera.md"
+ },
+ {
+  "id": "P4-05",
+  "title": "Which skater you control",
+  "kind": "auto",
+  "tests": [
+   "test_view_switch"
+  ],
+  "files": [
+   "src/view/main.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-05-switch.md"
+ },
+ {
+  "id": "P4-06",
+  "title": "Pause and restart",
+  "kind": "auto",
+  "tests": [
+   "test_view_flow"
+  ],
+  "files": [
+   "src/view/main.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-06-flow.md"
+ },
+ {
+  "id": "P4-07",
+  "title": "HUD",
+  "kind": "auto",
+  "tests": [
+   "test_hud"
+  ],
+  "files": [
+   "src/view/main.gd",
+   "src/view/hud.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-07-hud.md"
+ },
+ {
+  "id": "P4-08",
+  "title": "Minimap and first human playtest",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/minimap.gd"
+  ],
+  "path": "tasks/phase-4-play/P4-08-playtest.md"
+ },
+ {
+  "id": "P5-01",
+  "title": "Arena shell",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/arena_view.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-01-arena.md"
+ },
+ {
+  "id": "P5-02",
+  "title": "Zones and floor markings",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/arena_view.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-02-markings.md"
+ },
+ {
+  "id": "P5-03",
+  "title": "Skater figures",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/skater_view.gd",
+   "src/view/world_view.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-03-figures.md"
+ },
+ {
+  "id": "P5-04",
+  "title": "Cel shading and outlines",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/toon.gdshader",
+   "src/view/outline.gdshader"
+  ],
+  "path": "tasks/phase-5-look/P5-04-toon.md"
+ },
+ {
+  "id": "P5-05",
+  "title": "Procedural skating animation",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/skater_view.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-05-motion.md"
+ },
+ {
+  "id": "P5-06",
+  "title": "Stadium dressing",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/arena_view.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-06-stadium.md"
+ },
+ {
+  "id": "P5-07",
+  "title": "Impact and goal effects",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/effects.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-07-effects.md"
+ },
+ {
+  "id": "P5-08",
+  "title": "Sound",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/audio.gd"
+  ],
+  "path": "tasks/phase-5-look/P5-08-audio.md"
+ },
+ {
+  "id": "P6-01",
+  "title": "HUMAN: obtain a rigged character",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "assets/LICENSES.md"
+  ],
+  "path": "tasks/phase-6-art/P6-01-source.md"
+ },
+ {
+  "id": "P6-02",
+  "title": "Load the model with a fallback",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/skater_view.gd"
+  ],
+  "path": "tasks/phase-6-art/P6-02-loader.md"
+ },
+ {
+  "id": "P6-03",
+  "title": "Map animations",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/skater_view.gd"
+  ],
+  "path": "tasks/phase-6-art/P6-03-anim.md"
+ },
+ {
+  "id": "P6-04",
+  "title": "Teams and roles readable",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/skater_view.gd"
+  ],
+  "path": "tasks/phase-6-art/P6-04-variants.md"
+ },
+ {
+  "id": "P7-01",
+  "title": "Settings that persist",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/settings.gd"
+  ],
+  "path": "tasks/phase-7-release/P7-01-settings.md"
+ },
+ {
+  "id": "P7-02",
+  "title": "Key and button remapping",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/remap.gd"
+  ],
+  "path": "tasks/phase-7-release/P7-02-remap.md"
+ },
+ {
+  "id": "P7-03",
+  "title": "First-match hints",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "src/view/tutorial.gd"
+  ],
+  "path": "tasks/phase-7-release/P7-03-tutorial.md"
+ },
+ {
+  "id": "P7-04",
+  "title": "Export builds",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "export_presets.cfg"
+  ],
+  "path": "tasks/phase-7-release/P7-04-export.md"
+ },
+ {
+  "id": "P7-05",
+  "title": "Final playtest and known issues",
+  "kind": "visual",
+  "tests": [],
+  "files": [
+   "docs/known-issues.md"
+  ],
+  "path": "tasks/phase-7-release/P7-05-final.md"
+ }
+]

@@ -1,0 +1,6 @@
+shots/
+.godot/
+*.tmp
+tests/*.uid
+tools/*.uid
+__pycache__/
