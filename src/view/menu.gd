@@ -81,9 +81,14 @@ func _process(delta: float) -> void:
 		splash_timer += delta
 		if splash_timer > 0.5:
 			_show_menu()
-		# Auto-start after 1 second for screenshot tool
-		if splash_timer > 1.0:
+		# Auto-start after 1 second only under the screenshot tool
+		if splash_timer > 1.0 and _is_shot_tool():
 			_on_start()
+
+
+func _is_shot_tool() -> bool:
+	var cs := get_tree().current_scene
+	return cs != null and cs.name == "Shot"
 
 
 func _show_menu() -> void:

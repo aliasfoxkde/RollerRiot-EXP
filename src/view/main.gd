@@ -130,13 +130,14 @@ func _update_human_id() -> void:
 func _auto_replay_triggers() -> void:
 	if not replay_system:
 		return
+	var want := ""
 	for ev in sim.events:
-		if ev.type == "goal":
-			replay_system.trigger_replay("goal")
-			return
-		elif ev.type == "finished":
-			replay_system.trigger_replay("win")
-			return
+		if ev.type == "finished":
+			want = "win"
+		elif ev.type == "goal" and want == "":
+			want = "goal"
+	if want != "":
+		replay_system.trigger_replay(want)
 
 
 func _render_world(delta: float) -> void:

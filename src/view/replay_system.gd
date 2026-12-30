@@ -6,7 +6,7 @@ class_name ReplaySystem
 
 var recording := false
 var replay_buffer: Array[ReplayFrame] = []
-var max_buffer_size := 600  # 10 seconds at 60fps
+var max_buffer_size := 300  # 5 seconds at 60fps
 var replay_mode := false
 var replay_pos := 0.0  # float accumulator, in frames at 60fps
 var replay_speed := 1.0
