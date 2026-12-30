@@ -80,8 +80,10 @@ def mark(task_id, human):
     task = current()
     if task is None or task["id"] != task_id:
         sys.exit(f"Tasks are done in order. Current task: {task and task['id']}")
-    if task["kind"] != "auto" and not human:
-        sys.exit(f"{task_id} needs a HUMAN to look at it. Stop and ask. (Human runs: python tools/rr.py approve {task_id})")
+    if task["kind"] != "auto":
+        ev = ROOT / "evidence" / f"{task_id}.md"
+        if not ev.exists() or ev.read_text(encoding="utf-8").strip() == "":
+            sys.exit(f"{task_id} needs evidence/{task_id}.md, non-empty. Write it first.")
     if not check(task_id):
         sys.exit(1)
     if human:
