@@ -78,6 +78,11 @@ func _physics_process(delta: float) -> void:
 		paused = not paused
 	if Input.is_action_just_pressed("restart") and sim.state.phase == MatchState.Phase.FINISHED:
 		new_match()
+	
+	# Trigger replay on goal
+	if Input.is_action_just_pressed("replay") and replay_system and not replay_system.replay_mode:
+		replay_system.trigger_replay("goal")
+	
 	if not paused:
 		_update_human_id()
 		sim.step({human_id: PlayerInput.build_command()})
