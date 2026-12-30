@@ -242,6 +242,9 @@ func _build_markings() -> void:
 		ring.position = Vector3(0, 0.015, centre.y)
 		var rm := StandardMaterial3D.new()
 		rm.albedo_color = zone_col
+		rm.emission_enabled = true
+		rm.emission = zone_col
+		rm.emission_energy_multiplier = 2.0
 		rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ring.material_override = rm
 		add_child(ring)
