@@ -106,11 +106,14 @@ func _play_animation(state: SkaterState) -> void:
 func _apply_materials(node: Node, body_mat: Material, skin_mat: Material, dark_mat: Material, wheel_mat: Material) -> void:
 	if node is MeshInstance3D:
 		var mesh_node := node as MeshInstance3D
-		# Tint existing materials with team color
+		# Tint existing materials with team color and add emission
 		if mesh_node.material_override:
 			var mat := mesh_node.material_override as StandardMaterial3D
 			if mat:
-				mat.albedo_color = mat.albedo_color.lerp(team_color, 0.3)
+				mat.albedo_color = mat.albedo_color.lerp(team_color, 0.4)
+				mat.emission_enabled = true
+				mat.emission = team_color
+				mat.emission_energy_multiplier = 0.5
 		elif mesh_node.mesh:
 			# Apply body material to untextured meshes
 			mesh_node.material_override = body_mat
