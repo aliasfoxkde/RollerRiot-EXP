@@ -290,28 +290,28 @@ func _build_markings() -> void:
 func _build_stands() -> void:
 	var stand_mat := StandardMaterial3D.new()
 	stand_mat.albedo_color = Color("#0F0F18")
-	stand_mat.metallic = 0.6
-	stand_mat.roughness = 0.5
+	stand_mat.metallic = 0.7
+	stand_mat.roughness = 0.4
 	var hw := SimConfig.HALF_WIDTH
 	var hl := SimConfig.HALF_LENGTH
 	for side in 4:
-		for step in 4:
+		for step in 5:
 			var stand := MeshInstance3D.new()
 			var box := BoxMesh.new()
-			var offset := 2.5 + step * 1.8
-			var height := 1.0 + step * 0.8
+			var offset := 3.0 + step * 2.0
+			var height := 1.2 + step * 1.0
 			match side:
 				0:
-					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 1.8)
+					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 2.0)
 					stand.position = Vector3(0, height * 0.5, hl + offset)
 				1:
-					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 1.8)
+					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 2.0)
 					stand.position = Vector3(0, height * 0.5, -hl - offset)
 				2:
-					box.size = Vector3(1.8, height, hl * 2.0 + offset * 2.0)
+					box.size = Vector3(2.0, height, hl * 2.0 + offset * 2.0)
 					stand.position = Vector3(hw + offset, height * 0.5, 0)
 				3:
-					box.size = Vector3(1.8, height, hl * 2.0 + offset * 2.0)
+					box.size = Vector3(2.0, height, hl * 2.0 + offset * 2.0)
 					stand.position = Vector3(-hw - offset, height * 0.5, 0)
 			stand.mesh = box
 			stand.material_override = stand_mat
