@@ -22,6 +22,9 @@ func _ready() -> void:
 	hud = load("res://src/view/hud.gd").new()
 	hud.name = "HUD"
 	add_child(hud)
+	var effects: Node3D = load("res://src/view/effects.gd").new()
+	effects.name = "Effects"
+	add_child(effects)
 	var minimap: Control = load("res://src/view/minimap.gd").new()
 	minimap.name = "Minimap"
 	minimap.position = Vector2(1440 - 170, 810 - 270)
@@ -38,6 +41,9 @@ func _physics_process(delta: float) -> void:
 		sim.step({human_id: PlayerInput.build_command()})
 	world_view.update(sim, human_id, delta)
 	hud.update(sim, human_id, paused)
+	var effects := get_node_or_null("Effects")
+	if effects:
+		effects.update(sim, delta)
 	var minimap: Control = hud.get_node_or_null("Minimap")
 	if minimap:
 		minimap.sim = sim
