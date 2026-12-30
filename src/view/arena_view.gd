@@ -1,0 +1,300 @@
+extends Node3D
+
+var hold_ring: MeshInstance3D
+var hold_ring_team := 0
+
+
+func _ready() -> void:
+	_build_floor()
+	_build_walls()
+	_build_markings()
+	_build_stands()
+	_build_lights()
+	_build_signs()
+	_build_skyline()
+
+
+func _build_floor() -> void:
+	var floor_mesh := MeshInstance3D.new()
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
+	floor_mesh.mesh = plane
+	var fm := StandardMaterial3D.new()
+	fm.albedo_color = Color("#34343C")
+	floor_mesh.material_override = fm
+	add_child(floor_mesh)
+
+
+func _build_walls() -> void:
+	var wall_mat := StandardMaterial3D.new()
+	wall_mat.albedo_color = Color("#101116")
+	var stripe_mat := StandardMaterial3D.new()
+	stripe_mat.albedo_color = Color("#F4F0E8")
+	stripe_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var hw := SimConfig.HALF_WIDTH
+	var hl := SimConfig.HALF_LENGTH
+	var cr := SimConfig.CORNER_RADIUS
+	var wall_h := 1.2
+	var t := 0.3
+
+	var segments: Array = [
+		[Vector3(0, wall_h * 0.5, hl + t * 0.5), Vector3(hw * 2.0 - cr * 2.0, wall_h, t)],
+		[Vector3(0, wall_h * 0.5, -hl - t * 0.5), Vector3(hw * 2.0 - cr * 2.0, wall_h, t)],
+		[Vector3(hw + t * 0.5, wall_h * 0.5, 0), Vector3(t, wall_h, hl * 2.0 - cr * 2.0)],
+		[Vector3(-hw - t * 0.5, wall_h * 0.5, 0), Vector3(t, wall_h, hl * 2.0 - cr * 2.0)],
+	]
+	for seg in segments:
+		var wall := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = seg[1]
+		wall.mesh = box
+		wall.position = seg[0]
+		wall.material_override = wall_mat
+		add_child(wall)
+		var stripe := MeshInstance3D.new()
+		var sbox := BoxMesh.new()
+		sbox.size = Vector3(seg[1].x, 0.1, seg[1].z)
+		stripe.mesh = sbox
+		stripe.position = seg[0] + Vector3(0, wall_h * 0.5 + 0.05, 0)
+		stripe.material_override = stripe_mat
+		add_child(stripe)
+
+	for corner in 4:
+		var cx := hw - cr if corner % 2 == 0 else -hw + cr
+		var cz := hl - cr if corner < 2 else -hl + cr
+		var arc := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = cr + t
+		cyl.bottom_radius = cr + t
+		cyl.height = wall_h
+		arc.mesh = cyl
+		arc.position = Vector3(cx, wall_h * 0.5, cz)
+		arc.material_override = wall_mat
+		add_child(arc)
+
+
+func _build_markings() -> void:
+	var line_mat := StandardMaterial3D.new()
+	line_mat.albedo_color = Color("#F4F0E8")
+	line_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var centre_line := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(0.15, 0.005, SimConfig.HALF_LENGTH * 2.0)
+	centre_line.mesh = box
+	centre_line.position = Vector3(0, 0.012, 0)
+	centre_line.material_override = line_mat
+	add_child(centre_line)
+
+	var circle := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 2.85
+	torus.outer_radius = 3.0
+	circle.mesh = torus
+	circle.position = Vector3(0, 0.012, 0)
+	circle.material_override = line_mat
+	add_child(circle)
+
+	for team in 2:
+		var zone_col := Color("#FF2E91") if team == 0 else Color("#B7F52B")
+		var centre := Arena.zone_center(team)
+		var disc := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = SimConfig.ZONE_RADIUS
+		cyl.bottom_radius = SimConfig.ZONE_RADIUS
+		cyl.height = 0.005
+		disc.mesh = cyl
+		var dm := StandardMaterial3D.new()
+		dm.albedo_color = zone_col
+		dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		dm.albedo_color.a = 0.35
+		dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		disc.material_override = dm
+		disc.position = Vector3(0, 0.01, centre.y)
+		add_child(disc)
+
+		var ring := MeshInstance3D.new()
+		var rt := TorusMesh.new()
+		rt.inner_radius = SimConfig.ZONE_RADIUS - 0.15
+		rt.outer_radius = SimConfig.ZONE_RADIUS
+		ring.mesh = rt
+		ring.position = Vector3(0, 0.015, centre.y)
+		var rm := StandardMaterial3D.new()
+		rm.albedo_color = zone_col
+		rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		ring.material_override = rm
+		add_child(ring)
+
+		var arrow := MeshInstance3D.new()
+		var am := ArrayMesh.new()
+		var verts := PackedVector3Array([
+			Vector3(-0.8, 0, 0), Vector3(0.8, 0, 0), Vector3(0, 0, 1.6 * (1.0 if team == 0 else -1.0)),
+		])
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = verts
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		arrow.mesh = am
+		arrow.position = Vector3(0, 0.013, centre.y * 0.55)
+		var arm := StandardMaterial3D.new()
+		arm.albedo_color = zone_col
+		arm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		arm.cull_mode = BaseMaterial3D.CULL_DISABLED
+		arrow.material_override = arm
+		add_child(arrow)
+
+	hold_ring = MeshInstance3D.new()
+	var ht := TorusMesh.new()
+	ht.inner_radius = SimConfig.ZONE_RADIUS - 0.4
+	ht.outer_radius = SimConfig.ZONE_RADIUS
+	hold_ring.mesh = ht
+	hold_ring.position = Vector3(0, 0.02, Arena.zone_center(0).y)
+	var hm := StandardMaterial3D.new()
+	hm.albedo_color = Color("#FF2E91")
+	hm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	hold_ring.material_override = hm
+	hold_ring.visible = false
+	add_child(hold_ring)
+
+
+func _build_stands() -> void:
+	var stand_mat := StandardMaterial3D.new()
+	stand_mat.albedo_color = Color("#2A2A32")
+	var hw := SimConfig.HALF_WIDTH
+	var hl := SimConfig.HALF_LENGTH
+	for side in 4:
+		for step in 3:
+			var stand := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			var offset := 2.0 + step * 1.5
+			var height := 0.8 + step * 0.6
+			match side:
+				0:
+					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 1.5)
+					stand.position = Vector3(0, height * 0.5, hl + offset)
+				1:
+					box.size = Vector3(hw * 2.0 + offset * 2.0, height, 1.5)
+					stand.position = Vector3(0, height * 0.5, -hl - offset)
+				2:
+					box.size = Vector3(1.5, height, hl * 2.0 + offset * 2.0)
+					stand.position = Vector3(hw + offset, height * 0.5, 0)
+				3:
+					box.size = Vector3(1.5, height, hl * 2.0 + offset * 2.0)
+					stand.position = Vector3(-hw - offset, height * 0.5, 0)
+			stand.mesh = box
+			stand.material_override = stand_mat
+			add_child(stand)
+
+	var crowd := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	var crowd_mesh := BoxMesh.new()
+	crowd_mesh.size = Vector3(0.4, 0.6, 0.4)
+	var crowd_mat := StandardMaterial3D.new()
+	crowd_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mm.mesh = crowd_mesh
+	crowd.material_override = crowd_mat
+	mm.instance_count = 400
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 42
+	for i in 400:
+		var side := i % 4
+		var step := rng.randf_range(0.0, 2.0)
+		var pos := Vector3.ZERO
+		match side:
+			0: pos = Vector3(rng.randf_range(-hw, hw), 1.2 + step * 0.6, hl + 2.0 + step * 1.5)
+			1: pos = Vector3(rng.randf_range(-hw, hw), 1.2 + step * 0.6, -hl - 2.0 - step * 1.5)
+			2: pos = Vector3(hw + 2.0 + step * 1.5, 1.2 + step * 0.6, rng.randf_range(-hl, hl))
+			3: pos = Vector3(-hw - 2.0 - step * 1.5, 1.2 + step * 0.6, rng.randf_range(-hl, hl))
+		mm.set_instance_transform(i, Transform3D(Basis(), pos))
+		mm.set_instance_color(i, Color.from_hsv(rng.randf(), 0.8, 0.95))
+	crowd.multimesh = mm
+	add_child(crowd)
+
+
+func _build_lights() -> void:
+	var tower_mat := StandardMaterial3D.new()
+	tower_mat.albedo_color = Color("#101116")
+	var lamp_mat := StandardMaterial3D.new()
+	lamp_mat.albedo_color = Color("#FFF8E0")
+	lamp_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var hw := SimConfig.HALF_WIDTH
+	var hl := SimConfig.HALF_LENGTH
+	for corner in 4:
+		var x := hw + 4.0 if corner % 2 == 0 else -hw - 4.0
+		var z := hl + 4.0 if corner < 2 else -hl - 4.0
+		var tower := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.2
+		cyl.bottom_radius = 0.3
+		cyl.height = 8.0
+		tower.mesh = cyl
+		tower.position = Vector3(x, 4.0, z)
+		tower.material_override = tower_mat
+		add_child(tower)
+		var lamp := MeshInstance3D.new()
+		var sph := SphereMesh.new()
+		sph.radius = 0.5
+		sph.height = 1.0
+		lamp.mesh = sph
+		lamp.position = Vector3(x, 8.2, z)
+		lamp.material_override = lamp_mat
+		add_child(lamp)
+
+
+func _build_signs() -> void:
+	var sign_mat := StandardMaterial3D.new()
+	sign_mat.albedo_color = Color("#101116")
+	var text_mat := StandardMaterial3D.new()
+	text_mat.albedo_color = Color("#FF2E91")
+	text_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var hl := SimConfig.HALF_LENGTH
+	for end in 2:
+		var z := hl + 6.0 if end == 0 else -hl - 6.0
+		var board := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(12.0, 2.0, 0.3)
+		board.mesh = box
+		board.position = Vector3(0, 6.0, z)
+		board.material_override = sign_mat
+		add_child(board)
+		var label := Label3D.new()
+		label.text = "ROLLER RIOT"
+		label.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		label.font_size = 64
+		label.pixel_size = 0.02
+		label.outline_size = 16
+		label.modulate = Color("#FF2E91")
+		label.position = Vector3(0, 6.0, z + (0.2 if end == 0 else -0.2))
+		label.rotation_degrees = Vector3(0, 0.0 if end == 0 else 180.0, 0)
+		add_child(label)
+
+
+func _build_skyline() -> void:
+	var skyline_mat := StandardMaterial3D.new()
+	skyline_mat.albedo_color = Color("#4A5568")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for i in 20:
+		var building := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		var w := rng.randf_range(3.0, 8.0)
+		var h := rng.randf_range(5.0, 20.0)
+		box.size = Vector3(w, h, w)
+		building.mesh = box
+		var angle := rng.randf_range(0.0, TAU)
+		var dist := rng.randf_range(60.0, 100.0)
+		building.position = Vector3(cos(angle) * dist, h * 0.5, sin(angle) * dist)
+		building.material_override = skyline_mat
+		add_child(building)
+
+
+func update_hold(hold: float, team: int) -> void:
+	if hold > 0:
+		hold_ring.visible = true
+		hold_ring.position = Vector3(0, 0.02, Arena.zone_center(team).y)
+		var scale := hold / SimConfig.HOLD_SECONDS
+		hold_ring.scale = Vector3(scale, 1.0, scale)
+	else:
+		hold_ring.visible = false

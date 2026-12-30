@@ -3,18 +3,10 @@ extends Node3D
 var skater_nodes: Array = []
 var ball_node: Node3D
 var ring: MeshInstance3D
+var arena_view
 
 
 func _ready() -> void:
-	var floor_mesh := MeshInstance3D.new()
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
-	floor_mesh.mesh = plane
-	var fm := StandardMaterial3D.new()
-	fm.albedo_color = Color("#34343C")
-	floor_mesh.material_override = fm
-	add_child(floor_mesh)
-
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55, -30, 0)
 	add_child(light)
@@ -29,32 +21,9 @@ func _ready() -> void:
 	env.environment = e
 	add_child(env)
 
-	for team in 2:
-		var disc := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.top_radius = SimConfig.ZONE_RADIUS
-		cyl.bottom_radius = SimConfig.ZONE_RADIUS
-		cyl.height = 0.005
-		disc.mesh = cyl
-		var dm := StandardMaterial3D.new()
-		dm.albedo_color = Color("#FF2E91") if team == 0 else Color("#B7F52B")
-		dm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		dm.albedo_color.a = 0.35
-		dm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		disc.material_override = dm
-		disc.position = Vector3(0, 0.01, Arena.zone_center(team).y)
-		add_child(disc)
-
-	var line := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.15, 0.005, SimConfig.HALF_LENGTH * 2.0)
-	line.mesh = box
-	var lm := StandardMaterial3D.new()
-	lm.albedo_color = Color("#F4F0E8")
-	lm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	line.material_override = lm
-	line.position = Vector3(0, 0.012, 0)
-	add_child(line)
+	arena_view = load("res://src/view/arena_view.gd").new()
+	arena_view.name = "ArenaView"
+	add_child(arena_view)
 
 	for i in 10:
 		var s := SkaterState.new(i)
@@ -123,3 +92,4 @@ func update(sim: MatchSim, human: int) -> void:
 		node.rotation = Vector3(0, -atan2(s.facing.x, s.facing.y), 0)
 	ring.position = Vector3(sim.skaters[human].pos.x, 0.05, sim.skaters[human].pos.y)
 	ball_node.position = Vector3(sim.ball.pos.x, 0, sim.ball.pos.y)
+	arena_view.update_hold(sim.state.hold, sim.state.hold_id if sim.state.hold_id >= 0 else 0)
