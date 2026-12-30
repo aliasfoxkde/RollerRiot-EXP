@@ -278,6 +278,9 @@ func _build_markings() -> void:
 	hold_ring.position = Vector3(0, 0.02, Arena.zone_center(0).y)
 	var hm := StandardMaterial3D.new()
 	hm.albedo_color = Color("#FF2E91")
+	hm.emission_enabled = true
+	hm.emission = Color("#FF2E91")
+	hm.emission_energy_multiplier = 3.0
 	hm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	hold_ring.material_override = hm
 	hold_ring.visible = false
