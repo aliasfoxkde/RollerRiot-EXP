@@ -20,13 +20,13 @@ func _build_floor() -> void:
 	var floor_mesh := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(SimConfig.HALF_WIDTH * 2.0, SimConfig.HALF_LENGTH * 2.0)
-	plane.subdivide_width = 20
-	plane.subdivide_depth = 20
+	plane.subdivide_width = 30
+	plane.subdivide_depth = 30
 	floor_mesh.mesh = plane
 	var fm := StandardMaterial3D.new()
 	fm.albedo_color = Color("#1A1A24")
-	fm.metallic = 0.3
-	fm.roughness = 0.7
+	fm.metallic = 0.4
+	fm.roughness = 0.6
 	fm.albedo_texture = _create_track_texture()
 	floor_mesh.material_override = fm
 	add_child(floor_mesh)
