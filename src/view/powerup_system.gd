@@ -46,7 +46,7 @@ func _create_powerup_visual(powerup: PowerUp) -> void:
 	powerup_nodes[powerup] = node
 
 	# Pulsing animation
-	var tween := create_tween()
+	var tween := node.create_tween()
 	tween.set_loops()
 	tween.tween_property(node, "scale", Vector3(1.2, 1.2, 1.2), 0.5)
 	tween.tween_property(node, "scale", Vector3(1.0, 1.0, 1.0), 0.5)
