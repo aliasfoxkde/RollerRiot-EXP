@@ -96,14 +96,14 @@ func _layout() -> void:
 	# Clock label below score
 	clock_label.position = Vector2(cx - plate_w * 0.5, 52)
 	clock_label.size = Vector2(plate_w, 28)
-	clock_label.add_theme_color_override("font_color", Color("#B7F52B"))
+	clock_label.add_theme_color_override("font_color", Palette.BLITZ_LIME)
 	clock_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	clock_label.add_theme_constant_override("outline_size", 4)
 
 	# Target label ("FIRST TO 5") below clock
 	target_label.position = Vector2(cx - plate_w * 0.5, 84)
 	target_label.size = Vector2(plate_w, 20)
-	target_label.add_theme_color_override("font_color", Color("#F4F0E8"))
+	target_label.add_theme_color_override("font_color", Palette.CHALK)
 	target_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	target_label.add_theme_constant_override("outline_size", 3)
 
@@ -114,7 +114,7 @@ func _layout() -> void:
 	# Center banner
 	banner.position = Vector2(cx - 400, 140)
 	banner.size = Vector2(800, 80)
-	banner.add_theme_color_override("font_color", Color("#FF2E91"))
+	banner.add_theme_color_override("font_color", Palette.RIOT_PINK)
 	banner.add_theme_color_override("font_outline_color", Color.BLACK)
 	banner.add_theme_constant_override("outline_size", 8)
 

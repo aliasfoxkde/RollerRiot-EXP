@@ -16,15 +16,17 @@ func _draw() -> void:
 	var to_screen := func(p: Vector2) -> Vector2:
 		return centre + Vector2(-p.x * scale, -p.y * scale)
 
-	draw_rect(Rect2(centre + Vector2(-SimConfig.HALF_WIDTH * scale, -SimConfig.HALF_LENGTH * scale), Vector2(SimConfig.HALF_WIDTH * 2.0 * scale, SimConfig.HALF_LENGTH * 2.0 * scale)), Color("#101116"), false, 2.0)
+	draw_rect(Rect2(centre + Vector2(-SimConfig.HALF_WIDTH * scale, -SimConfig.HALF_LENGTH * scale), Vector2(SimConfig.HALF_WIDTH * 2.0 * scale, SimConfig.HALF_LENGTH * 2.0 * scale)), Palette.SPLASH_DARK, false, 2.0)
 	for team in 2:
-		draw_circle(to_screen.call(Arena.zone_center(team)), SimConfig.ZONE_RADIUS * scale, Color(1, 0.18, 0.57, 0.35) if team == 0 else Color(0.72, 0.96, 0.17, 0.35))
+		var zone_col: Color = Palette.RIOT_PINK if team == 0 else Palette.BLITZ_LIME
+		zone_col.a = 0.35
+		draw_circle(to_screen.call(Arena.zone_center(team)), SimConfig.ZONE_RADIUS * scale, zone_col)
 	for s: SkaterState in sim.skaters:
-		var col := Color("#FF2E91") if s.team == 0 else Color("#B7F52B")
+		var col := Palette.RIOT_PINK if s.team == 0 else Palette.BLITZ_LIME
 		if s.id == human_id:
 			col = col.lightened(0.4)
 		draw_circle(to_screen.call(s.pos), 4.0, col)
-	draw_circle(to_screen.call(sim.ball.pos), 3.0, Color("#36D9F2"))
+	draw_circle(to_screen.call(sim.ball.pos), 3.0, Palette.BALL)
 
 
 func _process(_delta: float) -> void:
