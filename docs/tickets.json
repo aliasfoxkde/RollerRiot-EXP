@@ -1,21 +1,39 @@
 [
   {
-    "id": "T-001",
-    "title": "Headless viewtests runner and wrapper",
-    "goal": "Headless Godot runner loads res://viewtests/<name>.gd from command-line args, runs test_* methods, prints RESULT passed/failed, exits non-zero on failure; Python wrapper invokes it and propagates exit code.",
+    "id": "T-001a",
+    "title": "Headless viewtests runner",
+    "goal": "Mirror tests/runner.gd in viewtests/runner.gd + runner.tscn: load res://viewtests/<name>.gd for each name in OS.get_cmdline_user_args(), run every test_* method, print RESULT passed=<n> failed=<n>, exit non-zero on failure or zero tests.",
     "requirements": [
       "R-010"
     ],
     "files": [
       "viewtests/runner.gd",
-      "viewtests/runner.tscn",
+      "viewtests/runner.tscn"
+    ],
+    "tests": [],
+    "test_cmd": "gdlint viewtests/runner.gd && test -f viewtests/runner.tscn",
+    "depends": [],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-001b",
+    "title": "Viewtests wrapper and smoke test",
+    "goal": "viewtests/run_unittest.py invokes godot --headless --fixed-fps 60 --path . res://viewtests/runner.tscn -- <name>, prints its output, propagates its exit code; viewtests/test_runner_smoke.gd makes one passing assertion so the chain exits 0 with RESULT passed=1 failed=0.",
+    "requirements": [
+      "R-010"
+    ],
+    "files": [
       "viewtests/run_unittest.py"
     ],
     "tests": [
       "viewtests/test_runner_smoke.gd"
     ],
     "test_cmd": "python3 viewtests/run_unittest.py test_runner_smoke",
-    "depends": [],
+    "depends": [
+      "T-001a"
+    ],
     "priority": "P1",
     "complexity": "S",
     "phase": 1
@@ -36,7 +54,7 @@
     ],
     "test_cmd": "python3 viewtests/run_unittest.py test_menu_geometry",
     "depends": [
-      "T-001"
+      "T-001b"
     ],
     "priority": "P1",
     "complexity": "M",
@@ -123,7 +141,7 @@
     ],
     "test_cmd": "python3 viewtests/run_unittest.py test_palette",
     "depends": [
-      "T-001"
+      "T-001b"
     ],
     "priority": "P2",
     "complexity": "S",
