@@ -1,0 +1,57 @@
+[
+  {
+    "id": "T-011",
+    "title": "Lint and 61-test gate pass",
+    "goal": "On the final tree gdlint src/ exits 0 with no warning and python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS, confirming the presentation-only changes did not regress the 61-test contract or lint.",
+    "requirements": [
+      "R-012",
+      "R-013"
+    ],
+    "files": [],
+    "tests": [],
+    "test_cmd": "python3 tools/run_tests.py test_view_camera",
+    "depends": [
+      "T-009"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 4
+  },
+  {
+    "id": "T-012",
+    "title": "Locked files, determinism and layering preserved",
+    "goal": "git status --porcelain shows no change under tests/, tools/, tasks/ or src/sim/sim_config.gd; rg finds no randf/randi/randomize/Time.get_ticks in src/sim or src/ai; rg finds no 'extends Node' in src/sim; src/ai only reads sim state and src/view only reads sim, draws and reads input.",
+    "requirements": [
+      "R-014",
+      "R-015"
+    ],
+    "files": [],
+    "tests": [],
+    "test_cmd": "python3 tools/run_tests.py test_view_camera",
+    "depends": [
+      "T-009"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 4
+  },
+  {
+    "id": "T-013",
+    "title": "CC0 art record intact",
+    "goal": "assets/LICENSES.md lists every asset under assets/ with a CC0 licence, no paid asset and no new dependency beyond what the repo already pins is introduced, and no new asset file appears under assets/; if this pass adds no asset the file is unchanged and the requirement still holds.",
+    "requirements": [
+      "R-017"
+    ],
+    "files": [
+      "assets/LICENSES.md"
+    ],
+    "tests": [],
+    "test_cmd": "python3 tools/run_tests.py test_view_camera",
+    "depends": [
+      "T-010"
+    ],
+    "priority": "P3",
+    "complexity": "S",
+    "phase": 4
+  }
+]

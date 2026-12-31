@@ -187,9 +187,9 @@ func _build_walls() -> void:
 
 func _build_markings() -> void:
 	var line_mat := StandardMaterial3D.new()
-	line_mat.albedo_color = Color("#F4F0E8")
+	line_mat.albedo_color = Palette.CHALK
 	line_mat.emission_enabled = true
-	line_mat.emission = Color("#F4F0E8")
+	line_mat.emission = Palette.CHALK
 	line_mat.emission_energy_multiplier = 2.0
 	line_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 

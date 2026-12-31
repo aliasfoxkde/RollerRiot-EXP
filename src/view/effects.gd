@@ -175,26 +175,3 @@ func _speed_lines(pos: Vector2) -> void:
 		tween.tween_property(line, "scale", Vector3(0.1, 0.1, 0.1), 0.2)
 		tween.parallel().tween_property(mat, "albedo_color:a", 0.0, 0.2)
 		tween.tween_callback(line.queue_free)
-
-
-func _powerup_glow(pos: Vector2, color: Color) -> void:
-	# Create glowing aura around powerup
-	var glow := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 0.8
-	sphere.height = 1.6
-	glow.mesh = sphere
-	glow.position = Vector3(pos.x, 1.0, pos.y)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	mat.emission_enabled = true
-	mat.emission = color
-	mat.emission_energy_multiplier = 3.0
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color.a = 0.4
-	glow.material_override = mat
-	add_child(glow)
-	var tween := create_tween()
-	tween.set_loops()
-	tween.tween_property(glow, "scale", Vector3(1.2, 1.2, 1.2), 0.5)
-	tween.tween_property(glow, "scale", Vector3(1.0, 1.0, 1.0), 0.5)

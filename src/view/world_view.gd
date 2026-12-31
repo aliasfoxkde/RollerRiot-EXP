@@ -14,7 +14,7 @@ func _ready() -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color("#5FB4F0")
+	e.background_color = Palette.SKY
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color.WHITE
 	e.ambient_light_energy = 0.6
@@ -48,7 +48,7 @@ func _ready() -> void:
 	torus.outer_radius = 0.85
 	ring.mesh = torus
 	var rm := StandardMaterial3D.new()
-	rm.albedo_color = Color("#F4F0E8")
+	rm.albedo_color = Palette.CHALK
 	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	ring.material_override = rm
 	ring.position = Vector3(0, 0.05, 0)
@@ -63,7 +63,7 @@ func _ready() -> void:
 	ball_mesh.mesh = sph
 	ball_mesh.position = Vector3(0, 0.4, 0)
 	var balm := StandardMaterial3D.new()
-	balm.albedo_color = Color("#36D9F2")
+	balm.albedo_color = Palette.BALL
 	ball_mesh.material_override = balm
 	ball_node.add_child(ball_mesh)
 	add_child(ball_node)

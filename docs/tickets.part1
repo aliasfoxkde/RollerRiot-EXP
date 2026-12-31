@@ -1,0 +1,133 @@
+[
+  {
+    "id": "T-001",
+    "title": "Headless viewtests runner",
+    "goal": "A headless Godot run loads res://viewtests/runner.tscn, executes the test files named in the command-line user args from res://viewtests/, prints RESULT passed=<n> failed=<n>, and exits non-zero when a requested test fails or none pass; with no test args it loads cleanly and exits zero so the runner itself can be smoke-verified.",
+    "requirements": [
+      "R-010"
+    ],
+    "files": [
+      "viewtests/runner.gd",
+      "viewtests/runner.tscn"
+    ],
+    "tests": [],
+    "test_cmd": "python3 tools/run_tests.py test_view_camera",
+    "depends": [],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-002",
+    "title": "Menu geometry root-cause fix",
+    "goal": "menu.gd sets Menu, Splash and Title anchors with set_anchors_and_offsets_preset() (probe-verified correct after add_child) and centres MenuBox with PRESET_CENTER plus offsets (-200,-200,200,200), so the Menu Control resolves to size==viewport with offsets (0,0,0,0) and MenuBox sits centred at (720,405) within +/-2 px with its top-left not at (0,0); a viewtest asserts the centred rect, the anchor/offset values and that every button rect is fully inside the 1440x810 viewport.",
+    "requirements": [
+      "R-001",
+      "R-009"
+    ],
+    "files": [
+      "src/view/menu.gd",
+      "viewtests/test_menu_geometry.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_geometry.gd"
+    ],
+    "test_cmd": "python3 tools/run_tests.py test_menu_geometry",
+    "depends": [
+      "T-001"
+    ],
+    "priority": "P1",
+    "complexity": "M",
+    "phase": 1
+  },
+  {
+    "id": "T-003",
+    "title": "Menu buttons clickable and labelled",
+    "goal": "With the menu visible, a viewtest drives a synthetic click at each button's global centre (START MATCH, SELECT TRACK, SETTINGS, QUIT) and asserts the corresponding handler fires, falling back to rect-containment plus pressed-signal wiring if headless mouse events prove unreliable; the same viewtest pins each button's text to exactly START MATCH, SELECT TRACK, SETTINGS and QUIT.",
+    "requirements": [
+      "R-002",
+      "R-003"
+    ],
+    "files": [
+      "viewtests/test_menu_buttons.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_buttons.gd"
+    ],
+    "test_cmd": "python3 tools/run_tests.py test_menu_buttons",
+    "depends": [
+      "T-002"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-004",
+    "title": "Splash opaque and menu hidden during splash",
+    "goal": "menu.gd starts the Splash ColorRect at modulate.a==1.0 (no background fade; the fade-in applies only to Title/Subtitle), keeps the Title rect in the upper region so the frame centre (720,405) stays background, sets MenuBox.visible==false at build time, and _show_menu() sets it true; a viewtest asserts Splash size==viewport, color==#101116, modulate.a==1.0 through the splash phase, MenuBox.visible==false while the splash is active, and child order [Splash, MenuBox].",
+    "requirements": [
+      "R-004",
+      "R-005"
+    ],
+    "files": [
+      "src/view/menu.gd",
+      "viewtests/test_splash.gd"
+    ],
+    "tests": [
+      "viewtests/test_splash.gd"
+    ],
+    "test_cmd": "python3 tools/run_tests.py test_splash",
+    "depends": [
+      "T-002"
+    ],
+    "priority": "P1",
+    "complexity": "M",
+    "phase": 1
+  },
+  {
+    "id": "T-005",
+    "title": "Menu appears after splash fade-out",
+    "goal": "menu.gd names its timing constants SPLASH_SECONDS:=2.0, FADE_SECONDS:=0.4 and the shot-tool auto-start threshold 1.0 (values unchanged, only named) and shows the menu only after the fade-out completes; a viewtest drives splash_timer past SPLASH_SECONDS+FADE_SECONDS and asserts MenuBox.visible==true and Splash.visible==false.",
+    "requirements": [
+      "R-006"
+    ],
+    "files": [
+      "src/view/menu.gd",
+      "viewtests/test_menu_timing.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_timing.gd"
+    ],
+    "test_cmd": "python3 tools/run_tests.py test_menu_timing",
+    "depends": [
+      "T-004"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-006",
+    "title": "Palette leaf module",
+    "goal": "src/view/palette.gd is a new leaf module (class_name Palette, imports nothing, no Nodes, no state) holding one constant per fixed-palette entry from docs/05-art-and-audio.md (RIOT_PINK #FF2E91, BLITZ_LIME #B7F52B, CHALK #F4F0E8, BALL #36D9F2, SPLASH_DARK #101116, SKY #5FB4F0, FLOOR #34343C); a viewtest asserts each constant equals its spec hex, giving R-008 a single source of truth.",
+    "requirements": [
+      "R-008",
+      "R-016"
+    ],
+    "files": [
+      "src/view/palette.gd",
+      "viewtests/test_palette.gd"
+    ],
+    "tests": [
+      "viewtests/test_palette.gd"
+    ],
+    "test_cmd": "python3 tools/run_tests.py test_palette",
+    "depends": [
+      "T-001"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 2
+  }
+]

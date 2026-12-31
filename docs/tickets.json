@@ -1,0 +1,306 @@
+[
+  {
+    "id": "T-001a",
+    "title": "Headless viewtests runner",
+    "goal": "Mirror tests/runner.gd in viewtests/runner.gd + runner.tscn: load res://viewtests/<name>.gd for each name in OS.get_cmdline_user_args(), run every test_* method, print RESULT passed=<n> failed=<n>, exit non-zero on failure or zero tests.",
+    "requirements": [
+      "R-010"
+    ],
+    "files": [
+      "viewtests/runner.gd",
+      "viewtests/runner.tscn"
+    ],
+    "tests": [
+      "viewtests/test_runner_smoke.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_runner_smoke",
+    "depends": [],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-001b",
+    "title": "Viewtests wrapper and smoke test",
+    "goal": "viewtests/run_unittest.py invokes godot --headless --fixed-fps 60 --path . res://viewtests/runner.tscn -- <name>, prints its output, propagates its exit code; viewtests/test_runner_smoke.gd makes one passing assertion so the chain exits 0 with RESULT passed=1 failed=0.",
+    "requirements": [
+      "R-010"
+    ],
+    "files": [
+      "viewtests/run_unittest.py"
+    ],
+    "tests": [
+      "viewtests/test_runner_smoke.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_runner_smoke",
+    "depends": [
+      "T-001a"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-002",
+    "title": "Menu geometry anchor fix",
+    "goal": "Replace set_anchors_preset with set_anchors_and_offsets_preset for Menu, Splash, Title; centre MenuBox with PRESET_CENTER plus offsets (-200,-200,200,200); test asserts MenuBox centre within 2px of (720,405) and offsets correct.",
+    "requirements": [
+      "R-001",
+      "R-009"
+    ],
+    "files": [
+      "src/view/menu.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_geometry.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_menu_geometry",
+    "depends": [
+      "T-001b"
+    ],
+    "priority": "P1",
+    "complexity": "M",
+    "phase": 1
+  },
+  {
+    "id": "T-003",
+    "title": "Menu buttons clickable and labelled",
+    "goal": "Test asserts each button rect is fully inside the 1440x810 viewport, pressed signal is wired to its handler, and text is exactly START MATCH, SELECT TRACK, SETTINGS, QUIT; synthetic click fallback per design if headless mouse events unreliable.",
+    "requirements": [
+      "R-002",
+      "R-003"
+    ],
+    "files": [
+      "src/view/menu.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_buttons.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_menu_buttons",
+    "depends": [
+      "T-002"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-004",
+    "title": "Splash opaque and menu hidden during splash",
+    "goal": "Splash starts at modulate.a==1.0 (no background fade); Title rect in upper region so centre (720,405) stays background; MenuBox.visible==false at build; test asserts Splash size==viewport, color==#101116, alpha==1.0, MenuBox hidden, child order [Splash, MenuBox].",
+    "requirements": [
+      "R-004",
+      "R-005"
+    ],
+    "files": [
+      "src/view/menu.gd"
+    ],
+    "tests": [
+      "viewtests/test_splash.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_splash",
+    "depends": [
+      "T-002"
+    ],
+    "priority": "P1",
+    "complexity": "M",
+    "phase": 1
+  },
+  {
+    "id": "T-005",
+    "title": "Menu appears after splash fade-out",
+    "goal": "Name timing constants SPLASH_SECONDS:=2.0, FADE_SECONDS:=0.4, shot threshold 1.0; show menu only after fade-out completes; test drives splash_timer past SPLASH_SECONDS+FADE_SECONDS and asserts MenuBox.visible==true and Splash.visible==false.",
+    "requirements": [
+      "R-006"
+    ],
+    "files": [
+      "src/view/menu.gd"
+    ],
+    "tests": [
+      "viewtests/test_menu_timing.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_menu_timing",
+    "depends": [
+      "T-004"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 1
+  },
+  {
+    "id": "T-006",
+    "title": "Palette leaf module",
+    "goal": "New leaf module src/view/palette.gd (class_name Palette, imports nothing, no Nodes) with constants RIOT_PINK #FF2E91, BLITZ_LIME #B7F52B, CHALK #F4F0E8, BALL #36D9F2, SPLASH_DARK #101116, SKY #5FB4F0, FLOOR #34343C; test asserts each equals spec hex.",
+    "requirements": [
+      "R-008",
+      "R-016"
+    ],
+    "files": [
+      "src/view/palette.gd"
+    ],
+    "tests": [
+      "viewtests/test_palette.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_palette",
+    "depends": [
+      "T-001b"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 2
+  },
+  {
+    "id": "T-007",
+    "title": "Migrate world and arena palette literals",
+    "goal": "world_view.gd and arena_view.gd reference Palette.* instead of fixed-palette hex literals (sky, chalk, ball, floor); rendered colours unchanged (no-op refactor); non-palette literals stay; test verifies modules load and key colours match Palette constants.",
+    "requirements": [
+      "R-008"
+    ],
+    "files": [
+      "src/view/world_view.gd",
+      "src/view/arena_view.gd"
+    ],
+    "tests": [
+      "viewtests/test_palette_world.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_palette_world",
+    "depends": [
+      "T-006"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 2
+  },
+  {
+    "id": "T-008",
+    "title": "Migrate HUD and minimap palette literals",
+    "goal": "hud.gd and minimap.gd reference Palette.* instead of fixed-palette hex literals (riot pink, blitz lime, chalk, ball, splash dark); rendered colours unchanged; non-palette literals stay; test verifies modules load and colours match Palette.",
+    "requirements": [
+      "R-008"
+    ],
+    "files": [
+      "src/view/hud.gd",
+      "src/view/minimap.gd"
+    ],
+    "tests": [
+      "viewtests/test_palette_hud.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_palette_hud",
+    "depends": [
+      "T-006"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 2
+  },
+  {
+    "id": "T-009",
+    "title": "Migrate track and skater palette literals",
+    "goal": "track_system.gd and skater_view.gd reference Palette.* for team colours and ink outlines; non-palette track accents (inferno #FF6B35) stay; rendered colours unchanged; test verifies modules load and palette colours match constants.",
+    "requirements": [
+      "R-008"
+    ],
+    "files": [
+      "src/view/track_system.gd",
+      "src/view/skater_view.gd"
+    ],
+    "tests": [
+      "viewtests/test_palette_track.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_palette_track",
+    "depends": [
+      "T-006"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 2
+  },
+  {
+    "id": "T-010",
+    "title": "In-game render verified against reference",
+    "goal": "Capture screenshots via locked shot tool for splash and in-game phases; compare against docs/reference/ with vision model; record findings in docs/evidence/visual-check.md; test asserts the evidence file exists and is non-empty.",
+    "requirements": [
+      "R-007",
+      "R-011"
+    ],
+    "files": [
+      "docs/evidence/visual-check.md"
+    ],
+    "tests": [
+      "viewtests/test_visual_evidence.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_visual_evidence",
+    "depends": [
+      "T-005"
+    ],
+    "priority": "P2",
+    "complexity": "M",
+    "phase": 3
+  },
+  {
+    "id": "T-011",
+    "title": "Lint and 61-test gate pass",
+    "goal": "Verify gdlint src/ exits 0 and python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS; test runs both commands and asserts exit codes and output; evidence recorded in docs/evidence/gate-check.md.",
+    "requirements": [
+      "R-012",
+      "R-013"
+    ],
+    "files": [
+      "docs/evidence/gate-check.md"
+    ],
+    "tests": [
+      "viewtests/test_gate_check.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_gate_check",
+    "depends": [
+      "T-009"
+    ],
+    "priority": "P1",
+    "complexity": "S",
+    "phase": 4
+  },
+  {
+    "id": "T-012",
+    "title": "Locked files, determinism and layering preserved",
+    "goal": "Verify no changes under tests/, tools/, tasks/, src/sim/sim_config.gd; no randf/randi/randomize/Time.get_ticks in src/sim or src/ai; no extends Node in src/sim; layering intact; evidence in docs/evidence/layering-check.md.",
+    "requirements": [
+      "R-014",
+      "R-015",
+      "R-016"
+    ],
+    "files": [
+      "docs/evidence/layering-check.md"
+    ],
+    "tests": [
+      "viewtests/test_layering_check.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_layering_check",
+    "depends": [
+      "T-009"
+    ],
+    "priority": "P2",
+    "complexity": "S",
+    "phase": 4
+  },
+  {
+    "id": "T-013",
+    "title": "CC0 art record intact",
+    "goal": "Verify assets/LICENSES.md lists every asset under assets/ with a CC0 licence; no paid asset or new dependency introduced; no new asset file appears; test asserts the file exists and contains CC0 entries.",
+    "requirements": [
+      "R-017"
+    ],
+    "files": [
+      "assets/LICENSES.md"
+    ],
+    "tests": [
+      "viewtests/test_licenses.gd"
+    ],
+    "test_cmd": "python3 viewtests/run_unittest.py test_licenses",
+    "depends": [
+      "T-010"
+    ],
+    "priority": "P3",
+    "complexity": "S",
+    "phase": 4
+  }
+]

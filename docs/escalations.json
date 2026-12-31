@@ -1,0 +1,93 @@
+[
+  {
+    "id": "T-001",
+    "mode": "systematization",
+    "target": "The runner auto-discovers and executes 100% of test_* methods in every viewtests/*.gd file in a single headless invocation, printing per-file RESULT passed/failed counts, instead of running only the one file named on the command line.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes (tests/, tools/, tasks/, src/sim/sim_config.gd, aak/, AGENTS.md, gdlintrc untouched); the single-name invocation path keeps working.",
+    "proof": "Running the runner with no test-name argument executes every viewtests/test_*.gd file and the RESULT line accounts for all discovered test_* methods; the named-file invocation still passes test_runner_smoke. Honest floor: if a specific test cannot run headless (e.g. needs real mouse input), the runner reports it explicitly as skipped-with-reason rather than silently passing, and the skip list is recorded in the evidence."
+  },
+  {
+    "id": "T-002",
+    "mode": "proof",
+    "target": "MenuBox centre is within 2px of the viewport centre at every one of 3 viewport sizes (1280x720, 1920x1080, 2560x1440), and the offsets (-200,-200,200,200) hold at all 3 sizes, not just the default 1440x810.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the 1440x810 assertions from the ticket still hold exactly.",
+    "proof": "test_menu_geometry resizes the viewport to each of the 3 sizes and asserts centre-within-2px and offsets at each; all assertions pass in one run. Honest floor: if headless Godot cannot resize the viewport, the test records which sizes were actually exercised and why the rest could not be, and the 1440x810 case remains fully asserted."
+  },
+  {
+    "id": "T-003",
+    "mode": "systematization",
+    "target": "100% of Button nodes in the menu scene pass all three checks (rect fully inside the 1440x810 viewport, pressed signal wired to a handler, exact expected label), and a synthetic click on every button fires its handler — not just the 4 named buttons.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the four labels START MATCH, SELECT TRACK, SETTINGS, QUIT remain exact.",
+    "proof": "test_menu_buttons enumerates every Button descendant, asserts each check per button, and reports a per-button pass/fail table; zero failures. Honest floor: if synthetic clicks are unreliable headless for some button, that button's click assertion is reported as a documented limitation with the signal-wiring assertion still proven by code inspection of the connection list."
+  },
+  {
+    "id": "T-004",
+    "mode": "proof",
+    "target": "Splash covers 100% of the viewport area (size == viewport size) at every one of 3 tested viewport sizes, modulate.a == 1.0 exactly, colour == #101116 exactly, MenuBox.visible == false across every rebuild of the menu, and child order is [Splash, MenuBox] in every rebuild.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the 1440x810 assertions from the ticket still hold exactly.",
+    "proof": "test_splash asserts size/colour/alpha/visibility/child-order at each tested size and after a forced rebuild; all assertions pass. Honest floor: if headless viewport resize is unavailable, the size sweep is recorded as limited to 1440x810 with the reason, and the rebuild-invariance assertions still run."
+  },
+  {
+    "id": "T-005",
+    "mode": "proof",
+    "target": "Across 100 timer values sampled uniformly from 0 to SPLASH_SECONDS+FADE_SECONDS, MenuBox.visible flips exactly once — false for every sample strictly below the fade-out completion boundary, true for every sample at or above it — and Splash.visible is the exact inverse at every sample.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the constants SPLASH_SECONDS:=2.0, FADE_SECONDS:=0.4 and shot threshold 1.0 keep their ticket values.",
+    "proof": "test_menu_timing drives the timer through all 100 samples and asserts the single-flip property and the inverse relationship at each; zero violations. Honest floor: if the timer cannot be driven deterministically past a point, the test reports the last sample reached and the boundary behaviour is proven by direct state inspection at that point."
+  },
+  {
+    "id": "T-006",
+    "mode": "systematization",
+    "target": "0 hex colour literals outside the Palette module remain in src/view: a scan test walks every .gd file under src/view and asserts every #RRGGBB / Color(r,g,b) literal is either a Palette constant reference or on an explicit named allowlist (e.g. inferno #FF6B35), with the allowlist enumerated in the test.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; Palette imports nothing and contains no Nodes.",
+    "proof": "The scan test reports the total literal count, the allowlisted count, and 0 unallowlisted literals across all src/view files; gdlint still exits 0. Honest floor: if the scan cannot parse some construct, it reports the unparseable lines explicitly rather than skipping them silently."
+  },
+  {
+    "id": "T-007",
+    "mode": "proof",
+    "target": "0 fixed-palette hex literals remain in world_view.gd and arena_view.gd, and the rendered output is pixel-identical to the pre-migration capture (byte-for-byte screenshot diff == 0 differing pixels).",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; non-palette literals stay untouched.",
+    "proof": "A pre-migration screenshot is captured with the locked shot tool, the migration lands, a post-migration screenshot is captured, and the diff reports 0 differing pixels; the literal scan reports 0 remaining fixed-palette hexes. Honest floor: if the shot tool cannot capture headless in this environment, the equivalence proof degrades to a constant-value check (every replaced literal equals its Palette constant) and the capture limitation is recorded in the evidence."
+  },
+  {
+    "id": "T-008",
+    "mode": "proof",
+    "target": "0 fixed-palette hex literals remain in hud.gd and minimap.gd, and the rendered HUD/minimap output is pixel-identical to the pre-migration capture (0 differing pixels).",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; non-palette literals stay untouched.",
+    "proof": "Pre/post screenshot diff reports 0 differing pixels and the literal scan reports 0 remaining fixed-palette hexes in both files. Honest floor: if headless capture of the HUD is unavailable, the equivalence proof degrades to a constant-value check (every replaced literal equals its Palette constant) with the limitation recorded."
+  },
+  {
+    "id": "T-009",
+    "mode": "proof",
+    "target": "0 fixed-palette hex literals remain in track_system.gd and skater_view.gd except the allowlisted inferno #FF6B35 (which must appear exactly as-is), and the rendered track/skater output is pixel-identical to the pre-migration capture (0 differing pixels).",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; inferno #FF6B35 stays a literal, not a Palette constant.",
+    "proof": "Pre/post screenshot diff reports 0 differing pixels; the literal scan reports 0 non-allowlisted hexes and confirms #FF6B35 is still present verbatim. Honest floor: if headless capture is unavailable, the equivalence proof degrades to a constant-value check with the limitation recorded."
+  },
+  {
+    "id": "T-010",
+    "mode": "systematization",
+    "target": "100% of the documented visual phases (splash, menu, in-game) are captured via the locked shot tool and compared against docs/reference/ with the vision model, with every mismatch recorded in docs/evidence/visual-check.md as a per-phase entry including the diff region — not a single spot-check.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the locked shot tool is used unmodified.",
+    "proof": "docs/evidence/visual-check.md contains one entry per phase with capture path, comparison result, and any mismatch detail; test_visual_evidence asserts the file exists and is non-empty. Honest floor: if a phase cannot be captured headless, the evidence file records that phase as blocked with the concrete reason and the remaining phases are still fully compared."
+  },
+  {
+    "id": "T-011",
+    "mode": "systematization",
+    "target": "Both gate commands are executed by the test on every run and asserted to exit 0 with exact output: gdlint src/ exits 0 with no findings, and python3 tools/rr.py check P6-02 prints exactly RESULT passed=61 failed=0 followed by PASS — 0 tolerance for drift in either command.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the gate commands themselves are not modified.",
+    "proof": "test_gate_check runs both commands, captures exit codes and stdout, and asserts the exact strings; docs/evidence/gate-check.md records the captured output. Honest floor: if the test environment cannot spawn the gate commands, the test reports that explicitly and the evidence file records the manual run output instead."
+  },
+  {
+    "id": "T-012",
+    "mode": "proof",
+    "target": "0 violations of each rule across every file in src/sim and src/ai: no randf/randi/randomize/Time.get_ticks occurrences, no extends Node in src/sim, no diff under tests/, tools/, tasks/ or src/sim/sim_config.gd — verified by exhaustive scan, not spot-checks.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; the scan itself adds no files outside docs/evidence/.",
+    "proof": "test_layering_check runs the scans over all files and reports per-rule counts of 0; docs/evidence/layering-check.md records the scan commands and their output. Honest floor: if a rule's scan cannot cover a construct (e.g. dynamic calls), the evidence lists the uncovered constructs explicitly rather than claiming full coverage."
+  },
+  {
+    "id": "T-013",
+    "mode": "systematization",
+    "target": "The set of files under assets/ and the set of entries in assets/LICENSES.md are exactly equal: 100% of asset files are listed with a CC0 licence, 0 unlisted files, 0 listed-but-missing files, and 0 non-CC0 licences.",
+    "invariant": "Every locked test and gate still passes (gdlint src/ exits 0; python3 tools/rr.py check P6-02 prints RESULT passed=61 failed=0 and PASS); no protected file changes; no new asset file or dependency is introduced by this step.",
+    "proof": "test_licenses walks assets/, parses LICENSES.md, and asserts set equality in both directions plus CC0 on every entry; both set differences report 0. Honest floor: if an asset is genuinely unlicensable to document, the test fails loudly on it rather than allowlisting — a false pass is worse than a red test."
+  }
+]

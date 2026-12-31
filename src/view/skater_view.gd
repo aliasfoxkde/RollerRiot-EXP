@@ -17,7 +17,7 @@ var role: int
 
 
 func _ready() -> void:
-	team_color = Color("#FF2E91") if get_parent().name.begins_with("Skater") and int(get_parent().name.substr(6)) < 5 else Color("#B7F52B")
+	team_color = Palette.RIOT_PINK if get_parent().name.begins_with("Skater") and int(get_parent().name.substr(6)) < 5 else Palette.BLITZ_LIME
 	role = int(get_parent().name.substr(6)) % 5
 	_build_figure()
 
@@ -48,10 +48,10 @@ func _load_model() -> void:
 	skin_mat.albedo_color = Color("#F4D7B0")
 	skin_mat.next_pass = outline_shader
 	var dark_mat := StandardMaterial3D.new()
-	dark_mat.albedo_color = Color("#101116")
+	dark_mat.albedo_color = Palette.SPLASH_DARK
 	dark_mat.next_pass = outline_shader
 	var wheel_mat := StandardMaterial3D.new()
-	wheel_mat.albedo_color = Color("#36D9F2")
+	wheel_mat.albedo_color = Palette.BALL
 	wheel_mat.next_pass = outline_shader
 	_apply_materials(model, body_mat, skin_mat, dark_mat, wheel_mat)
 
@@ -128,11 +128,11 @@ func _build_primitive_figure() -> void:
 	var skin_mat := StandardMaterial3D.new()
 	skin_mat.albedo_color = Color("#F4D7B0")
 	var dark_mat := StandardMaterial3D.new()
-	dark_mat.albedo_color = Color("#101116")
+	dark_mat.albedo_color = Palette.SPLASH_DARK
 	var wheel_mat := StandardMaterial3D.new()
-	wheel_mat.albedo_color = Color("#36D9F2")
+	wheel_mat.albedo_color = Palette.BALL
 	var outline_mat := StandardMaterial3D.new()
-	outline_mat.albedo_color = Color("#101116")
+	outline_mat.albedo_color = Palette.SPLASH_DARK
 	outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
 	outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
@@ -375,7 +375,7 @@ func _apply_role_silhouette() -> void:
 			visor.mesh = vm
 			visor.position = Vector3(0, 0.05, 0.18)
 			var visor_mat := StandardMaterial3D.new()
-			visor_mat.albedo_color = Color("#36D9F2")
+			visor_mat.albedo_color = Palette.BALL
 			visor_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			visor_mat.albedo_color.a = 0.7
 			visor.material_override = visor_mat

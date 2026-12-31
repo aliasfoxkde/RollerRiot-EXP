@@ -3,6 +3,10 @@ extends Control
 signal start_game
 signal quit_game
 
+const SPLASH_SECONDS := 2.0
+const FADE_SECONDS := 0.4
+const SHOT_THRESHOLD := 1.0
+
 var splash_timer := 0.0
 var in_menu := true
 var splash_fading := false
@@ -11,7 +15,7 @@ var track_menu_ref
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_splash()
 	_build_menu()
 
@@ -20,7 +24,7 @@ func _build_splash() -> void:
 	var splash := ColorRect.new()
 	splash.name = "Splash"
 	splash.color = Color("#101116")
-	splash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	splash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(splash)
 
 	var title := Label.new()
@@ -30,7 +34,8 @@ func _build_splash() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 96)
 	title.modulate = Color("#FF2E91")
-	title.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	title.offset_bottom = 200.0
 	splash.add_child(title)
 
 	var subtitle := Label.new()
@@ -40,26 +45,20 @@ func _build_splash() -> void:
 	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 32)
 	subtitle.modulate = Color("#B7F52B")
-	subtitle.position = Vector2(0, 450)
+	subtitle.position = Vector2(0, 250)
 	subtitle.size = Vector2(1440, 60)
 	splash.add_child(subtitle)
-
-	# Fade in the splash
-	splash.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(splash, "modulate:a", 1.0, 0.5)
-	# Fade in the title with a slight delay
-	title.modulate.a = 0.0
-	var title_tween := create_tween()
-	title_tween.tween_interval(0.2)
-	title_tween.tween_property(title, "modulate:a", 1.0, 0.4)
 
 
 func _build_menu() -> void:
 	var menu := VBoxContainer.new()
 	menu.name = "Menu"
-	menu.set_anchors_preset(Control.PRESET_CENTER)
-	menu.custom_minimum_size = Vector2(400, 400)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	menu.offset_left = -200.0
+	menu.offset_top = -200.0
+	menu.offset_right = 200.0
+	menu.offset_bottom = 200.0
+	menu.visible = false
 	add_child(menu)
 
 	var start_btn := Button.new()
@@ -95,11 +94,11 @@ func _process(delta: float) -> void:
 	if in_menu:
 		splash_timer += delta
 		# Auto-start after 1 second only under the screenshot tool
-		if splash_timer > 1.0 and _is_shot_tool():
+		if splash_timer > SHOT_THRESHOLD and _is_shot_tool():
 			_on_start()
 			return
 		# Show splash for 2 seconds, then fade out to menu
-		if splash_timer > 2.0 and not splash_fading:
+		if splash_timer > SPLASH_SECONDS and not splash_fading:
 			splash_fading = true
 			_fade_out_splash()
 
@@ -124,7 +123,7 @@ func _fade_out_splash() -> void:
 		_show_menu()
 		return
 	var tween := create_tween()
-	tween.tween_property(splash, "modulate:a", 0.0, 0.4)
+	tween.tween_property(splash, "modulate:a", 0.0, FADE_SECONDS)
 	tween.tween_callback(_show_menu)
 
 
