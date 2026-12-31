@@ -10,7 +10,9 @@
       "viewtests/runner.gd",
       "viewtests/runner.tscn"
     ],
-    "tests": [],
+    "tests": [
+      "viewtests/test_runner_smoke.gd"
+    ],
     "test_cmd": "python3 viewtests/run_unittest.py test_runner_smoke",
     "depends": [],
     "priority": "P1",
