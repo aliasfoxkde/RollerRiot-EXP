@@ -40,19 +40,19 @@ func _load_model() -> void:
 	if anim_player:
 		print("AnimationPlayer found. Animations: ", anim_player.get_animation_list())
 		_map_animations()
-	var outline_shader := load("res://src/view/outline.gdshader")
+	var toon_shader := load("res://src/view/toon.gdshader")
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
-	body_mat.next_pass = outline_shader
+	body_mat.shader = toon_shader
 	var skin_mat := StandardMaterial3D.new()
 	skin_mat.albedo_color = Color("#F4D7B0")
-	skin_mat.next_pass = outline_shader
+	skin_mat.shader = toon_shader
 	var dark_mat := StandardMaterial3D.new()
 	dark_mat.albedo_color = Palette.SPLASH_DARK
-	dark_mat.next_pass = outline_shader
+	dark_mat.shader = toon_shader
 	var wheel_mat := StandardMaterial3D.new()
 	wheel_mat.albedo_color = Palette.BALL
-	wheel_mat.next_pass = outline_shader
+	wheel_mat.shader = toon_shader
 	_apply_materials(model, body_mat, skin_mat, dark_mat, wheel_mat)
 
 
