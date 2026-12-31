@@ -11,7 +11,7 @@
       "viewtests/runner.tscn"
     ],
     "tests": [],
-    "test_cmd": "gdlint viewtests/runner.gd && test -f viewtests/runner.tscn",
+    "test_cmd": "python3 viewtests/run_unittest.py test_runner_smoke",
     "depends": [],
     "priority": "P1",
     "complexity": "S",
