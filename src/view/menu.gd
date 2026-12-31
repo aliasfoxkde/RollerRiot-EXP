@@ -30,7 +30,8 @@ func _build_splash() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 96)
 	title.modulate = Color("#FF2E91")
-	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	title.offset_bottom = 200.0
 	splash.add_child(title)
 
 	var subtitle := Label.new()
@@ -40,19 +41,9 @@ func _build_splash() -> void:
 	subtitle.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	subtitle.add_theme_font_size_override("font_size", 32)
 	subtitle.modulate = Color("#B7F52B")
-	subtitle.position = Vector2(0, 450)
+	subtitle.position = Vector2(0, 250)
 	subtitle.size = Vector2(1440, 60)
 	splash.add_child(subtitle)
-
-	# Fade in the splash
-	splash.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(splash, "modulate:a", 1.0, 0.5)
-	# Fade in the title with a slight delay
-	title.modulate.a = 0.0
-	var title_tween := create_tween()
-	title_tween.tween_interval(0.2)
-	title_tween.tween_property(title, "modulate:a", 1.0, 0.4)
 
 
 func _build_menu() -> void:
@@ -63,6 +54,7 @@ func _build_menu() -> void:
 	menu.offset_top = -200.0
 	menu.offset_right = 200.0
 	menu.offset_bottom = 200.0
+	menu.visible = false
 	add_child(menu)
 
 	var start_btn := Button.new()
