@@ -19,8 +19,8 @@ func _initialize_tracks() -> void:
 	classic.difficulty = 1
 	classic.description = "Standard oval track. Great for beginners."
 	classic.floor_color = Color("#1A1A24")
-	classic.accent_color = Color("#FF2E91")
-	classic.lane_color = Color("#B7F52B")
+	classic.accent_color = Palette.RIOT_PINK
+	classic.lane_color = Palette.BLITZ_LIME
 	classic.has_obstacles = false
 	classic.has_powerups = true
 	classic.powerup_density = 0.5
@@ -33,8 +33,8 @@ func _initialize_tracks() -> void:
 	neon.difficulty = 2
 	neon.description = "Fast track with tight corners and obstacles."
 	neon.floor_color = Color("#0F0F18")
-	neon.accent_color = Color("#B7F52B")
-	neon.lane_color = Color("#FF2E91")
+	neon.accent_color = Palette.BLITZ_LIME
+	neon.lane_color = Palette.RIOT_PINK
 	neon.has_obstacles = true
 	neon.has_powerups = true
 	neon.powerup_density = 0.7
@@ -61,8 +61,8 @@ func _initialize_tracks() -> void:
 	thunder.difficulty = 4
 	thunder.description = "Extreme track with dynamic weather and lightning."
 	thunder.floor_color = Color("#0A0A14")
-	thunder.accent_color = Color("#36D9F2")
-	thunder.lane_color = Color("#FF2E91")
+	thunder.accent_color = Palette.BALL
+	thunder.lane_color = Palette.RIOT_PINK
 	thunder.has_obstacles = true
 	thunder.has_powerups = true
 	thunder.powerup_density = 1.0
