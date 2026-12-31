@@ -11,7 +11,7 @@ var track_menu_ref
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_splash()
 	_build_menu()
 
@@ -20,7 +20,7 @@ func _build_splash() -> void:
 	var splash := ColorRect.new()
 	splash.name = "Splash"
 	splash.color = Color("#101116")
-	splash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	splash.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(splash)
 
 	var title := Label.new()
@@ -30,7 +30,7 @@ func _build_splash() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 96)
 	title.modulate = Color("#FF2E91")
-	title.set_anchors_preset(Control.PRESET_FULL_RECT)
+	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	splash.add_child(title)
 
 	var subtitle := Label.new()
@@ -58,8 +58,11 @@ func _build_splash() -> void:
 func _build_menu() -> void:
 	var menu := VBoxContainer.new()
 	menu.name = "Menu"
-	menu.set_anchors_preset(Control.PRESET_CENTER)
-	menu.custom_minimum_size = Vector2(400, 400)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	menu.offset_left = -200.0
+	menu.offset_top = -200.0
+	menu.offset_right = 200.0
+	menu.offset_bottom = 200.0
 	add_child(menu)
 
 	var start_btn := Button.new()
