@@ -3,6 +3,10 @@ extends Control
 signal start_game
 signal quit_game
 
+const SPLASH_SECONDS := 2.0
+const FADE_SECONDS := 0.4
+const SHOT_THRESHOLD := 1.0
+
 var splash_timer := 0.0
 var in_menu := true
 var splash_fading := false
@@ -90,11 +94,11 @@ func _process(delta: float) -> void:
 	if in_menu:
 		splash_timer += delta
 		# Auto-start after 1 second only under the screenshot tool
-		if splash_timer > 1.0 and _is_shot_tool():
+		if splash_timer > SHOT_THRESHOLD and _is_shot_tool():
 			_on_start()
 			return
 		# Show splash for 2 seconds, then fade out to menu
-		if splash_timer > 2.0 and not splash_fading:
+		if splash_timer > SPLASH_SECONDS and not splash_fading:
 			splash_fading = true
 			_fade_out_splash()
 
@@ -119,7 +123,7 @@ func _fade_out_splash() -> void:
 		_show_menu()
 		return
 	var tween := create_tween()
-	tween.tween_property(splash, "modulate:a", 0.0, 0.4)
+	tween.tween_property(splash, "modulate:a", 0.0, FADE_SECONDS)
 	tween.tween_callback(_show_menu)
 
 
