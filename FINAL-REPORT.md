@@ -203,6 +203,21 @@ Additional features added post-release:
 - Powerup system with glowing visuals.
 - Speed lines effect when boosting.
 
+### AAK Harness Completion (2026-12-31)
+
+Completed 13 tickets through the Autonomous-Agent-Kit gated harness:
+- **T-001a/b**: Headless viewtests runner with pytest-compatible wrapper.
+- **T-002–T-005**: Menu geometry fixes, button tests, splash opacity, timing constants.
+- **T-006–T-009**: Palette module (`src/view/palette.gd`) migration across world, arena, HUD, minimap, track, and skater views.
+- **T-010**: Visual evidence captured and compared against `docs/reference/` concept art.
+- **T-011**: Lint and 61-test gate verification.
+- **T-012**: Layering and determinism constraints verified.
+- **T-013**: CC0 art license record verified.
+
+**Bug fix**: Infinite loop tween in `src/view/powerup_system.gd:49` — changed `create_tween()` to `node.create_tween()` so tween is bound to the powerup node and automatically killed when freed. Removed dead `_powerup_glow()` function from `src/view/effects.gd`.
+
+**Verification**: All gates pass (gdlint, 61/61 tests), web deployment successful, no console errors.
+
 ## Conclusion
 
 Roller Riot is a complete, playable 5v5 roller derby game with automated tests,
