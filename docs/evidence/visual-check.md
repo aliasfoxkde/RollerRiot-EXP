@@ -51,18 +51,18 @@ All screenshots captured at 1440x810 resolution using the locked shot tool (`too
 - Bold outlines
 
 **Observed**:
-- Skaters visible as colored capsules/cylinders ✓
-- Team colors applied ✓
-- Movement visible ✓
+- Rigged humanoid character model loaded from `assets/models/skater.glb` ✓
+- Team colors applied via material tinting ✓
+- 17 animations mapped to game states (Idle, Run, Punch, Victory, Death, etc.) ✓
+- Toon shader applied for cell-shaded lighting ✓
+- Movement and animation visible ✓
 
-**Verdict**: FAIL — current skaters are simple geometric primitives. Reference shows detailed character art with:
-- Full body models (head, torso, arms, legs)
-- Roller skates
-- Cell-shaded rendering
-- Bold black outlines
-- Dynamic animation poses
+**Verdict**: PARTIAL — rigged character model present with animations and toon shading, but lacks:
+- Bold black outlines (only visible on primitive figure fallback, not rigged GLB)
+- High-fidelity character detail matching reference art
+- Dynamic pose variety (limited to mapped animations)
 
-**Gap**: Major visual fidelity gap. Current implementation uses placeholder geometry.
+**Gap**: Moderate visual fidelity gap. Character model is functional but doesn't match the detailed comic-book art style. Outlines would require either skeleton-aware outline meshes or post-process rendering.
 
 ### HUD Elements
 **Target**: `concept-overview.jpg` — HUD with:
@@ -88,15 +88,15 @@ All screenshots captured at 1440x810 resolution using the locked shot tool (`too
 - Track layout present
 
 **Weaknesses**:
-- Arena lacks environmental detail (seating, signage, backdrop)
-- Skaters are placeholder geometry, not character models
-- No cell-shaded rendering style
-- Missing bold outlines and comic-book art style
+- Arena lacks environmental detail compared to reference (more crowd, banners, urban complexity)
+- Skater outlines not visible on rigged model (only on primitive fallback)
+- Toon shading applied but subtle at gameplay distance
+- Missing the bold, high-contrast comic-book aesthetic
 
 **Priority for Visual Fidelity Improvement**:
-1. **HIGH**: Replace skater primitives with character models (or at least more detailed geometry)
-2. **HIGH**: Add cell-shaded rendering shader
-3. **MEDIUM**: Enhance arena with environmental detail (seating, signage)
-4. **LOW**: Add bold outlines to all objects
+1. **MEDIUM**: Add skeleton-aware outline meshes or post-process outline rendering for rigged characters
+2. **MEDIUM**: Enhance arena with more environmental detail (banners, crowd variation, urban backdrop)
+3. **LOW**: Increase toon shader contrast for more visible cell-shading at distance
+4. **LOW**: Add more dynamic animation poses and variety
 
-**Conclusion**: Game is functionally complete and playable, but visual fidelity does not yet match the comic-book roller derby art style shown in reference images. The core gameplay and UI are correct, but the art style needs significant improvement to achieve the target aesthetic.
+**Conclusion**: Game is functionally complete and playable with rigged character models, animations, toon shading, and neon arena aesthetic. Visual fidelity is moderate — the core structure matches the reference, but the bold comic-book art style with high-contrast outlines and detailed environment would require significant additional art work or rendering techniques. The game is ready for human playtesting to evaluate whether the current visual style is acceptable or if further art investment is needed.
