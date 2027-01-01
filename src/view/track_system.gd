@@ -69,6 +69,20 @@ func _initialize_tracks() -> void:
 	thunder.crowd_density = 1.0
 	available_tracks.append(thunder)
 
+	# Track 5: Downtown Stadium (Concept-Arena Match)
+	var downtown := TrackDesign.new()
+	downtown.name = "Downtown Stadium"
+	downtown.difficulty = 2
+	downtown.description = "Comic-book arena with neon city backdrop and bold pink/lime markings."
+	downtown.floor_color = Color("#25262D")
+	downtown.accent_color = Palette.RIOT_PINK
+	downtown.lane_color = Palette.BLITZ_LIME
+	downtown.has_obstacles = false
+	downtown.has_powerups = true
+	downtown.powerup_density = 0.6
+	downtown.crowd_density = 0.9
+	available_tracks.append(downtown)
+
 	current_track = available_tracks[0]
 
 

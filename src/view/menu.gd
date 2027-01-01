@@ -34,8 +34,7 @@ func _build_splash() -> void:
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 96)
 	title.modulate = Color("#FF2E91")
-	title.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	title.offset_bottom = 200.0
+	title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	splash.add_child(title)
 
 	var subtitle := Label.new()

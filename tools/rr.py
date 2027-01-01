@@ -1,6 +1,23 @@
 #!/usr/bin/env python3
-"""LOCKED. Task runner and gate.  Commands: status | next | check [ID] | done ID | approve ID | verify
-Set the GODOT environment variable if `godot` is not on your PATH."""
+"""LOCKED. Task runner and gate.
+
+Commands:
+  status          Show task progress
+  next            Show the next task to work on
+  check [ID]      Run tests for a task (default: current task)
+  done ID         Mark a task complete (requires evidence for non-auto tasks)
+  approve ID      Mark a task complete with human approval
+  verify          Verify locked files are unchanged
+
+Set the GODOT environment variable if `godot` is not on your PATH.
+
+Examples:
+  python3 tools/rr.py status
+  python3 tools/rr.py next
+  python3 tools/rr.py check P6-02
+  python3 tools/rr.py done P6-02
+  python3 tools/rr.py verify
+"""
 import hashlib, json, os, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -46,7 +63,8 @@ def godot(args, timeout):
     except subprocess.TimeoutExpired:
         return 1, "TIMEOUT: something loops forever or never quits"
     except FileNotFoundError:
-        sys.exit(f"Cannot run '{GODOT}'. Install Godot 4.7.2 and set GODOT to its full path.")
+        sys.exit(f"Cannot run '{GODOT}'. Install Godot 4.7.2 and set GODOT to its full path.\n"
+                 f"Example: GODOT=/usr/local/bin/godot python3 tools/rr.py check P6-02")
     return r.returncode, r.stdout + r.stderr
 
 
@@ -55,7 +73,9 @@ def check(task_id):
         return False
     ids = [t["id"] for t in TASKS]
     if task_id not in ids:
-        sys.exit(f"Unknown task {task_id}")
+        sys.exit(f"Unknown task {task_id}\n"
+                 f"Available tasks: {', '.join(ids[:10])}...\n"
+                 f"Example: python3 tools/rr.py check P6-02")
     missing = [f for t in TASKS if t["id"] == task_id for f in t["files"] if not (ROOT / f).exists()]
     if missing:
         print("FAIL missing files:", ", ".join(missing))
@@ -79,11 +99,13 @@ def check(task_id):
 def mark(task_id, human):
     task = current()
     if task is None or task["id"] != task_id:
-        sys.exit(f"Tasks are done in order. Current task: {task and task['id']}")
+        sys.exit(f"Tasks are done in order. Current task: {task and task['id']}\n"
+                 f"Example: python3 tools/rr.py done {task and task['id']}")
     if task["kind"] != "auto":
         ev = ROOT / "evidence" / f"{task_id}.md"
         if not ev.exists() or ev.read_text(encoding="utf-8").strip() == "":
-            sys.exit(f"{task_id} needs evidence/{task_id}.md, non-empty. Write it first.")
+            sys.exit(f"{task_id} needs evidence/{task_id}.md, non-empty. Write it first.\n"
+                     f"Example: echo 'Evidence for {task_id}' > evidence/{task_id}.md")
     if not check(task_id):
         sys.exit(1)
     if human:
@@ -97,7 +119,10 @@ def main():
     args = sys.argv[1:] + [None, None]
     cmd, arg = args[0] or "status", args[1]
     task = current()
-    if cmd == "status":
+    if cmd in ("--help", "-h", "help"):
+        print(__doc__)
+        sys.exit(0)
+    elif cmd == "status":
         print(f"{len(done_ids())}/{len(TASKS)} tasks done. Current: {task['id'] + ' ' + task['title'] if task else 'none'}")
     elif cmd == "next":
         if task is None:
@@ -112,6 +137,7 @@ def main():
         sys.exit(0 if verify() else 1)
     else:
         print(__doc__)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

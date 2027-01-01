@@ -41,6 +41,7 @@ func _load_model() -> void:
 		print("AnimationPlayer found. Animations: ", anim_player.get_animation_list())
 		_map_animations()
 	var toon_shader := load("res://src/view/toon.gdshader")
+	var outline_shader := load("res://src/view/outline.gdshader")
 	var body_mat := StandardMaterial3D.new()
 	body_mat.albedo_color = team_color
 	body_mat.shader = toon_shader
@@ -54,6 +55,25 @@ func _load_model() -> void:
 	wheel_mat.albedo_color = Palette.BALL
 	wheel_mat.shader = toon_shader
 	_apply_materials(model, body_mat, skin_mat, dark_mat, wheel_mat)
+	# Add outline pass for comic-book look
+	_add_outline_pass(model, outline_shader)
+
+
+func _add_outline_pass(node: Node, outline_shader: Shader) -> void:
+	if node is MeshInstance3D:
+		var mesh_node := node as MeshInstance3D
+		if mesh_node.mesh:
+			# Create outline material with inverted hull technique
+			var outline_mat := StandardMaterial3D.new()
+			outline_mat.shader = outline_shader
+			outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
+			outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			# Apply as next_pass for outline rendering
+			mesh_node.material_override = mesh_node.material_override
+			if mesh_node.material_override is StandardMaterial3D:
+				(mesh_node.material_override as StandardMaterial3D).next_pass = outline_mat
+	for child in node.get_children():
+		_add_outline_pass(child, outline_shader)
 
 
 func _map_animations() -> void:
