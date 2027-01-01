@@ -81,9 +81,13 @@ func _initialize_tracks() -> void:
 	downtown.has_powerups = true
 	downtown.powerup_density = 0.6
 	downtown.crowd_density = 0.9
+	downtown.layout = "circular"
+	downtown.sky_color = Color("#0A0A14")  # Dark night sky
+	downtown.skyline_density = 1.2  # Dense skyline
 	available_tracks.append(downtown)
 
-	current_track = available_tracks[0]
+	# Default to Downtown Stadium (concept-arena match)
+	current_track = downtown
 
 
 func get_track(name: String) -> TrackDesign:
@@ -108,3 +112,6 @@ class TrackDesign:
 	var has_powerups: bool
 	var powerup_density: float
 	var crowd_density: float
+	var layout: String = "oval"  # "oval" or "circular"
+	var sky_color: Color = Color("#5FB4F0")  # Daylight blue default
+	var skyline_density: float = 1.0  # 0.0 to 1.0

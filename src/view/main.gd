@@ -64,6 +64,7 @@ func _on_start_game() -> void:
 	# Apply selected track to arena
 	if menu.selected_track:
 		world_view.arena_view.apply_track(menu.selected_track)
+		world_view.apply_track_sky(menu.selected_track.sky_color)
 	world_view.visible = true
 	hud.visible = true
 	if replay_system:

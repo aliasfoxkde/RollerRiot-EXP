@@ -102,3 +102,13 @@ func update_replay(frame: ReplaySystem.ReplayFrame) -> void:
 		var figure: Node3D = node.get_node("Figure")
 		figure.update(s, 1.0 / 60.0)
 	ball_node.position = Vector3(frame.ball_pos.x, 0, frame.ball_pos.y)
+
+
+func apply_track_sky(sky_color: Color) -> void:
+	"""Apply track-specific sky color to the environment."""
+	for child in get_children():
+		if child is WorldEnvironment:
+			var env := child as WorldEnvironment
+			if env.environment:
+				env.environment.background_color = sky_color
+			break

@@ -80,3 +80,7 @@ func _on_track_selected(track_name: String) -> void:
 
 func _on_back() -> void:
 	queue_free()
+
+
+func get_track(track_name: String) -> TrackSystem.TrackDesign:
+	return track_system.get_track(track_name)

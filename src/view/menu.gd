@@ -129,6 +129,10 @@ func _fade_out_splash() -> void:
 func _on_start() -> void:
 	in_menu = false
 	visible = false
+	# Set default track if none selected (Downtown Stadium for concept-arena match)
+	if selected_track == null:
+		var ts := TrackSystem.new()
+		selected_track = ts.get_track("Downtown Stadium")
 	start_game.emit()
 
 

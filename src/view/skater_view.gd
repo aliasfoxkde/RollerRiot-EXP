@@ -69,7 +69,6 @@ func _add_outline_pass(node: Node, outline_shader: Shader) -> void:
 			outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
 			outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 			# Apply as next_pass for outline rendering
-			mesh_node.material_override = mesh_node.material_override
 			if mesh_node.material_override is StandardMaterial3D:
 				(mesh_node.material_override as StandardMaterial3D).next_pass = outline_mat
 	for child in node.get_children():
