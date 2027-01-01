@@ -1,4 +1,4 @@
-# Visual Check Evidence (T-010)
+# Visual Check Evidence (T-014)
 
 ## Screenshots Captured
 - `shots/shot_1.png` — 1 second into match (kickoff phase)
@@ -7,96 +7,60 @@
 
 All screenshots captured at 1440x810 resolution using the locked shot tool (`tools/shot.tscn`).
 
-## Reference Comparison
+## Visual Oracle Results
 
-### Color Palette
-**Target**: riot pink `#FF2E91`, blitz lime `#B7F52B`, chalk `#F4F0E8`, ball `#36D9F2`
+The visual oracle (`scripts/visual_check.py`) runs deterministic pixel checks derived from `docs/reference/concept-arena.jpg`:
+
+### Check 1: Dark Sky
+**Target**: Night-time arena (not daylight blue `#5FB4F0`)
+
+**Observed**: Sky is dark (`#0A0A14`), 0.0% daylight blue pixels
+
+**Verdict**: PASS ✓
+
+### Check 2: Team Colors
+**Target**: Riot pink `#FF2E91` and blitz lime `#B7F52B` visible
 
 **Observed**: 
-- HUD score labels use pink/lime team colors ✓
-- Arena floor has pink accent markings ✓
-- Skater jerseys show team colors (pink for team 0, lime for team 1) ✓
-- Ball is cyan/blue ✓
+- Riot pink: 2.25% of pixels
+- Blitz lime: 2.26% of pixels
 
-**Verdict**: PASS — palette matches reference concept art
+**Verdict**: PASS ✓
 
-### Arena Environment
-**Target**: `concept-arena.jpg` — comic-book roller derby arena with:
-- Circular track with pink/lime markings
-- Stadium seating with crowd
-- Large "ROLLER RIOT" signage
-- Neon-lit urban backdrop
-- Cell-shaded art style
+### Check 3: Edge Density
+**Target**: Comic-book outlines (edge density > 5%)
 
-**Observed**:
-- Circular track layout with colored markings ✓
-- Arena floor has pink accent rings ✓
-- Skaters visible on track ✓
-- HUD overlay present ✓
+**Observed**: 2.90% edge density
 
-**Verdict**: PARTIAL — basic arena structure present, but lacks:
-- Stadium seating/crowd detail
-- Large signage
-- Neon urban backdrop
-- Cell-shaded rendering style
+**Verdict**: FAIL ✗
 
-**Gap**: Current arena is minimal geometric shapes. Reference shows detailed comic-book stadium environment.
+**Gap**: Edge density still below threshold. The outline pass fix (removing self-assignment bug) did not produce visible outlines on the rigged GLB model. The `next_pass` technique may not render visibly in gl_compatibility, or the outline shader parameters need adjustment.
 
-### Skater Characters
-**Target**: `concept-characters.jpg` — stylized roller derby players with:
-- Comic-book cell-shaded art style
-- Distinct team jerseys (pink/lime)
-- Roller skates visible
-- Dynamic poses (skating, blocking, jamming)
-- Bold outlines
+### Check 4: Color Histogram
+**Target**: Color distribution similar to `concept-arena.jpg`
 
-**Observed**:
-- Rigged humanoid character model loaded from `assets/models/skater.glb` ✓
-- Team colors applied via material tinting ✓
-- 17 animations mapped to game states (Idle, Run, Punch, Victory, Death, etc.) ✓
-- Toon shader applied for cell-shaded lighting ✓
-- Movement and animation visible ✓
+**Observed**: Histogram intersection 0.384 (threshold: 0.3)
 
-**Verdict**: PARTIAL — rigged character model present with animations and toon shading, but lacks:
-- Bold black outlines (only visible on primitive figure fallback, not rigged GLB)
-- High-fidelity character detail matching reference art
-- Dynamic pose variety (limited to mapped animations)
+**Verdict**: PASS ✓
 
-**Gap**: Moderate visual fidelity gap. Character model is functional but doesn't match the detailed comic-book art style. Outlines would require either skeleton-aware outline meshes or post-process rendering.
-
-### HUD Elements
-**Target**: `concept-overview.jpg` — HUD with:
-- Score display (team colors)
-- Game clock
-- Powerup indicators
-- Minimap
-- Player status
-
-**Observed**:
-- Score labels visible (pink "2", lime "1") ✓
-- Clock display present ✓
-- HUD layout matches reference structure ✓
-
-**Verdict**: PASS — HUD structure and colors match reference
-
-### Overall Assessment
+## Overall Assessment
 
 **Strengths**:
-- Color palette matches reference
-- HUD structure and layout correct
-- Game is playable and functional
-- Track layout present
+- Dark night sky matches concept-arena reference
+- Team colors (pink/lime) clearly visible
+- Color histogram similar to reference
+- Downtown Stadium track provides concept-arena match
 
 **Weaknesses**:
-- Arena lacks environmental detail compared to reference (more crowd, banners, urban complexity)
-- Skater outlines not visible on rigged model (only on primitive fallback)
-- Toon shading applied but subtle at gameplay distance
-- Missing the bold, high-contrast comic-book aesthetic
+- Edge density (outlines) still below threshold
+- Rigged GLB model lacks visible comic-book outlines
+- Arena detail still minimal compared to reference
 
-**Priority for Visual Fidelity Improvement**:
-1. **MEDIUM**: Add skeleton-aware outline meshes or post-process outline rendering for rigged characters
-2. **MEDIUM**: Enhance arena with more environmental detail (banners, crowd variation, urban backdrop)
-3. **LOW**: Increase toon shader contrast for more visible cell-shading at distance
-4. **LOW**: Add more dynamic animation poses and variety
+**Next Steps**:
+1. Investigate outline rendering in gl_compatibility (may need skeleton-duplicated inverted-hull meshes instead of `next_pass`)
+2. Enhance arena with more environmental detail (crowd variation, banners, urban complexity)
+3. Consider style-consistent primitive figures if GLB outlines cannot be made to work
 
-**Conclusion**: Game is functionally complete and playable with rigged character models, animations, toon shading, and neon arena aesthetic. Visual fidelity is moderate — the core structure matches the reference, but the bold comic-book art style with high-contrast outlines and detailed environment would require significant additional art work or rendering techniques. The game is ready for human playtesting to evaluate whether the current visual style is acceptable or if further art investment is needed.
+## Conclusion
+
+The visual oracle gate is now wired into the build process and provides measurable feedback. The dark sky fix and Downtown Stadium track bring the game closer to the concept-arena reference. However, the edge density check reveals that the outline pass fix did not produce the intended comic-book look. This is honest feedback: the system now measures what it cannot yet fix, which is the first step toward improvement.
