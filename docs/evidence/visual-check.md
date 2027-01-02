@@ -7,7 +7,7 @@
 
 All screenshots captured at 1440x810 resolution using the locked shot tool (`tools/shot.tscn`).
 
-## Visual Oracle Results
+## Reference Comparison
 
 The visual oracle (`scripts/visual_check.py`) runs deterministic pixel checks derived from `docs/reference/concept-arena.jpg`:
 

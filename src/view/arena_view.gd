@@ -344,10 +344,13 @@ func _build_stands() -> void:
 	crowd_mat.albedo_color = Color("#151520")
 	mm.mesh = crowd_mesh
 	crowd.material_override = crowd_mat
-	mm.instance_count = 400
+
+	# Increase crowd density based on track design
+	var crowd_count := int(400 * track_design.crowd_density)
+	mm.instance_count = crowd_count
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 42
-	for i in 400:
+	for i in crowd_count:
 		var side := i % 4
 		var step := rng.randf_range(0.0, 2.0)
 		var pos := Vector3.ZERO
@@ -357,7 +360,17 @@ func _build_stands() -> void:
 			2: pos = Vector3(hw + 2.0 + step * 1.5, 1.2 + step * 0.6, rng.randf_range(-hl, hl))
 			3: pos = Vector3(-hw - 2.0 - step * 1.5, 1.2 + step * 0.6, rng.randf_range(-hl, hl))
 		mm.set_instance_transform(i, Transform3D(Basis(), pos))
-		mm.set_instance_color(i, Color.from_hsv(rng.randf(), 0.8, 0.95))
+
+		# More varied crowd colors: team colors, neutral, and random
+		var color_roll := rng.randf()
+		var crowd_color: Color
+		if color_roll < 0.3:
+			crowd_color = track_design.accent_color  # Team color
+		elif color_roll < 0.6:
+			crowd_color = track_design.lane_color  # Lane color
+		else:
+			crowd_color = Color.from_hsv(rng.randf(), 0.8, 0.95)  # Random
+		mm.set_instance_color(i, crowd_color)
 	crowd.multimesh = mm
 	add_child(crowd)
 
@@ -439,7 +452,10 @@ func _build_skyline() -> void:
 	skyline_mat.roughness = 0.6
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	for i in 50:
+
+	# Scale building count by skyline density
+	var building_count := int(50 * track_design.skyline_density)
+	for i in building_count:
 		var building := MeshInstance3D.new()
 		var box := BoxMesh.new()
 		var w := rng.randf_range(6.0, 15.0)
@@ -452,8 +468,8 @@ func _build_skyline() -> void:
 		building.material_override = skyline_mat
 		add_child(building)
 
-		# Add some lit windows
-		if rng.randf() > 0.3:
+		# Add some lit windows (more likely with higher density)
+		if rng.randf() > (0.3 / track_design.skyline_density):
 			var window_mat := StandardMaterial3D.new()
 			window_mat.albedo_color = Color("#FFF8E0")
 			window_mat.emission_enabled = true

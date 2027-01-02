@@ -63,14 +63,32 @@ func _add_outline_pass(node: Node, outline_shader: Shader) -> void:
 	if node is MeshInstance3D:
 		var mesh_node := node as MeshInstance3D
 		if mesh_node.mesh:
-			# Create outline material with inverted hull technique
-			var outline_mat := StandardMaterial3D.new()
-			outline_mat.shader = outline_shader
-			outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
-			outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-			# Apply as next_pass for outline rendering
-			if mesh_node.material_override is StandardMaterial3D:
-				(mesh_node.material_override as StandardMaterial3D).next_pass = outline_mat
+			# Create outline mesh by duplicating and scaling
+			var outline_mesh := mesh_node.mesh.duplicate()
+			if outline_mesh:
+				# Scale the outline mesh slightly larger
+				var outline_instance := MeshInstance3D.new()
+				outline_instance.mesh = outline_mesh
+				outline_instance.scale = Vector3(1.08, 1.08, 1.08)
+				outline_instance.name = mesh_node.name + "_Outline"
+				
+				# Create outline material
+				var outline_mat := StandardMaterial3D.new()
+				outline_mat.cull_mode = BaseMaterial3D.CULL_FRONT
+				outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+				outline_mat.albedo_color = Color(0.05, 0.05, 0.07)
+				outline_mat.vertex_color_use_as_albedo = false
+				
+				if outline_shader:
+					outline_mat.shader = outline_shader
+				
+				outline_instance.material_override = outline_mat
+				
+				# Add outline as sibling
+				if mesh_node.get_parent():
+					mesh_node.get_parent().add_child(outline_instance)
+					outline_instance.global_transform = mesh_node.global_transform
+	
 	for child in node.get_children():
 		_add_outline_pass(child, outline_shader)
 
